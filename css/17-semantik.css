@@ -2,7 +2,7 @@
 /* Baut auf dem Syntaxbaum-Parser oben auf: Stage, Baumfläche, Linien, Knoten,
    Meldung, Seitenleiste und Buttons kommen aus den .pb-* Regeln. Hier steht nur,
    was neu ist: Notizen im Baum, aktueller Knoten, Symboltabelle, Aktionen. */
-.sem-knoten { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.sem-knoten { display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); }
 /* Der abstrakte Syntaxbaum besteht nicht aus den Nichtterminalen der Grammatik. Seine Knoten
    zeigen Namen, Typen und Schlüsselwörter aus dem Quellcode (schritte, number, moveRight) und
    müssen so stehen, wie sie dort geschrieben sind. Deshalb keine Großschreibung wie bei .pb-nt. */
@@ -15,12 +15,12 @@
 .sem-knoten.err { border-color: var(--fehler-baum); color: var(--fehler-baum); box-shadow: 0 0 0 3px color-mix(in srgb, var(--fehler-baum) 30%, transparent); }
 .sem-knoten.err .sem-ann { color: var(--fehler-baum); }
 
-.sem-cur { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.sem-cur { display: flex; flex-direction: column; gap: var(--sp-8); align-items: flex-start; }
 .sem-curbox {
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   font-size: var(--fs-l); font-weight: 600;
   max-width: 100%; overflow-wrap: anywhere;
-  padding: 9px 16px; border-radius: var(--r-m);
+  padding: var(--sp-8) var(--sp-16); border-radius: var(--r-m);
   border: 1.5px solid var(--accent-text); background: var(--panel);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
 }
@@ -30,18 +30,18 @@
 .sem-aufgabe { font-size: var(--fs-l); line-height: 1.45; }
 
 /* Symboltabelle: ein Kasten pro Bereich, innere Bereiche eingerückt */
-.sem-tabelle { display: flex; flex-direction: column; gap: 8px; }
-.sem-bereich { border: 1px solid var(--border); border-radius: var(--r-m); background: var(--panel); padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 4px; }
+.sem-tabelle { display: flex; flex-direction: column; gap: var(--sp-8); }
+.sem-bereich { border: 1px solid var(--border); border-radius: var(--r-m); background: var(--panel); padding: var(--sp-8) var(--sp-10) var(--sp-10); display: flex; flex-direction: column; gap: var(--sp-4); }
 .sem-zeile {
-  display: flex; justify-content: space-between; gap: 12px; width: 100%; text-align: left;
+  display: flex; justify-content: space-between; gap: var(--sp-12); width: 100%; text-align: left;
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-  font-size: var(--fs-m); color: var(--text); padding: 5px 9px; border-radius: var(--r-s);
+  font-size: var(--fs-m); color: var(--text); padding: var(--sp-4) var(--sp-8); border-radius: var(--r-s);
   border: 1px solid transparent; background: transparent;
 }
 .sem-zeile span:last-child { color: var(--c-literal-text); }
 button.sem-zeile.klick { cursor: pointer; border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); background: color-mix(in srgb, var(--accent) 10%, transparent); transition: .12s; }
 button.sem-zeile.klick:hover { background: color-mix(in srgb, var(--accent) 25%, transparent); border-color: var(--accent-text); }
-.sem-leer { font-size: var(--fs-m); font-style: italic; color: var(--text-dim); padding: 2px 9px; }
+.sem-leer { font-size: var(--fs-m); font-style: italic; color: var(--text-dim); padding: var(--sp-2) var(--sp-8); }
 /* Mini-Symboltabelle im Lektionstext (2.4, Folie 3): derselbe Bereich wie in der Übung, nur so breit
    wie sein Inhalt */
 .sem-bereich--text { width: fit-content; min-width: 13.75rem; }
@@ -53,20 +53,20 @@ button.sem-zeile.klick:hover { background: color-mix(in srgb, var(--accent) 25%,
 .sem-tabelle:has(> .sem-bereich--uebung) { gap: var(--gap-l); }
 
 /* Aktionen: pro Gruppe eine Überschrift und eine Reihe Knöpfe */
-.sem-aktionen { display: flex; flex-direction: column; gap: 14px; }
-.sem-gruppe { display: flex; flex-direction: column; gap: 8px; }
+.sem-aktionen { display: flex; flex-direction: column; gap: var(--sp-12); }
+.sem-gruppe { display: flex; flex-direction: column; gap: var(--sp-8); }
 .sem-gruppe-titel { font-size: var(--fs-m); color: var(--text-dim); }
-.sem-reihe { display: flex; flex-wrap: wrap; gap: 8px; }
+.sem-reihe { display: flex; flex-wrap: wrap; gap: var(--sp-8); }
 .sem-aktion { cursor: pointer; text-align: center; }
 .sem-aktion:disabled, .sem-fehlerknopf:disabled { opacity: .4; cursor: not-allowed; }
 .sem-typ { font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; border-radius: var(--r-m); }
 
 /* Fehlerknöpfe: gestrichelt in Warnfarbe wie die Fläche "Syntaxfehler" */
-.sem-fehler-reihe { display: flex; flex-wrap: wrap; gap: 8px; }
+.sem-fehler-reihe { display: flex; flex-wrap: wrap; gap: var(--sp-8); }
 .sem-fehlerknopf {
   flex: 1 1 auto;
   border: 1.5px dashed var(--warn); color: var(--warn); background: transparent;
-  border-radius: var(--r-m); padding: 0.5625rem 0.75rem;
+  border-radius: var(--r-m); padding: var(--sp-8) var(--sp-12);
   font: inherit; font-size: var(--fs-m); font-weight: 600; text-align: center;
   cursor: pointer; transition: background .12s;
 }

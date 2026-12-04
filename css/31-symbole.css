@@ -16,13 +16,13 @@
   position: absolute; left: 0; top: calc((1lh - var(--symbol-groesse)) / 2);
 }
 /* .robot-ue-result trägt Text und Innenabstand selbst: Symbol innerhalb des Innenabstands */
-.robot-ue-result { padding-left: calc(16px + var(--symbol-groesse) + var(--gap-m)); }
+.robot-ue-result { padding-left: calc(var(--pad-meldung-x) + var(--symbol-groesse) + var(--gap-m)); }
 .robot-ue-result::before {
-  position: absolute; left: 16px; top: calc(14px + (1lh - var(--symbol-groesse)) / 2);
+  position: absolute; left: var(--pad-meldung-x); top: calc(var(--pad-meldung-y) + (1lh - var(--symbol-groesse)) / 2);
 }
 /* Mit Titel (Codegenerierung, Lexik): Symbol und Titel stehen in der ersten Zeile, alles darunter (Satz, Knopf,
    Hinweis) beginnt ganz links. Nur der Titel rückt für das Symbol ein. */
-.robot-ue-result:has(> .meldung-titel) { padding-left: 16px; }
+.robot-ue-result:has(> .meldung-titel) { padding-left: var(--pad-meldung-x); }
 .robot-ue-result > .meldung-titel,
 .lex-result .lex-msg-text > .meldung-titel { padding-left: calc(var(--symbol-groesse) + var(--gap-m)); }
 .lex-result .lex-msg-text:has(> .meldung-titel) { padding-left: 0; }

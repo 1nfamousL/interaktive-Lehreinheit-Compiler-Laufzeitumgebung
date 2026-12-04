@@ -1,5 +1,5 @@
 /* ---- kapitelübersicht: liste ---- */
-.chapter-grid { display: flex; flex-direction: column; gap: 4px; }
+.chapter-grid { display: flex; flex-direction: column; gap: var(--sp-4); }
 
 /* Aufklappbares Kapitel, natives details/summary */
 .chapter > summary {
@@ -7,15 +7,15 @@
   cursor: pointer;
   display: flex;
   align-items: flex-start;
-  gap: 11px;
-  padding: 9px 10px;
+  gap: var(--sp-12);
+  padding: var(--sp-8) var(--sp-10);
   border-radius: var(--r-m);
   transition: background .15s;
 }
 .chapter > summary::-webkit-details-marker { display: none; }
 .chapter > summary:hover { background: var(--panel); }
 
-.chap-chevron { width: 1rem; height: 1rem; flex: none; margin-top: 4px; color: var(--text-dim); transition: transform .2s; }
+.chap-chevron { width: 1rem; height: 1rem; flex: none; margin-top: var(--sp-4); color: var(--text-dim); transition: transform .2s; }
 .chapter[open] > summary .chap-chevron { transform: rotate(90deg); }
 
 .chapter-head { margin: 0; }
@@ -25,17 +25,18 @@
 /* Kapitel noch nicht bearbeitet (Klasse "neu" setzt app.js): "Kapitel n" grau statt blau.
    Angefangen bleibt blau, abgeschlossen bekommt zusätzlich den Haken. */
 .chapter-num.neu { color: var(--text-dim); }/* Haken hinter "Kapitel n", wenn alle Lektionen abgeschlossen sind (CHECK_CIRCLE_ICON in app.js) */
-.chapter-num .kapitel-fertig { display: inline-block; width: 1.1em; height: 1.1em; margin-left: 8px; vertical-align: -0.2em; color: var(--abgeschlossen); }
-.chapter-head h2 { margin: 5px 0 5px; font-size: var(--fs-xl); font-weight: 700; }
+.chapter-num .kapitel-fertig { display: inline-block; width: 1.1em; height: 1.1em; margin-left: var(--sp-8); vertical-align: -0.2em; color: var(--abgeschlossen); }
+.chapter-head h2 { margin: var(--sp-4) 0; font-size: var(--fs-xl); font-weight: 700; }
 .chapter-head p { margin: 0; color: var(--text-dim); font-size: var(--fs-l); line-height: 1.5; max-width: 40rem; }
 
-.chapter-body { padding: 14px 6px 6px 37px; }
-.chapter:not(:last-child) { border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-bottom: 6px; }
+/* Links bündig mit dem Kapiteltitel: Innenabstand der Kapitelzeile + Pfeil (1rem) + Abstand zum Titel (.chapter > summary) */
+.chapter-body { padding: var(--sp-12) var(--sp-6) var(--sp-6) calc(var(--sp-10) + 1rem + var(--sp-12)); }
+.chapter:not(:last-child) { border-bottom: 1px solid var(--border); padding-bottom: var(--sp-6); margin-bottom: var(--sp-6); }
 
 .lesson-row {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
-  gap: 14px;
+  gap: var(--sp-16);
 }
 
 .lesson-card {
@@ -50,12 +51,12 @@
   background: var(--panel);
   border: 2px solid var(--border);
   border-radius: var(--r-l);
-  padding: 17px 18px;
+  padding: var(--sp-16);
   cursor: pointer;
   transition: .15s;
 }
 .lesson-card:hover { border-color: var(--accent-text); background: var(--panel-2); }
-.lesson-card h3 { font-size: var(--fs-xl); margin: 0 0 7px; }
+.lesson-card h3 { font-size: var(--fs-xl); margin: 0 0 var(--sp-8); }
 .lesson-card p { color: var(--text-dim); font-size: var(--fs-l); line-height: 1.5; margin: 0; }
 /* Abgeschlossene Lektion: grün umrandet mit leichtem Leuchten wie der Rahmen #app
    (Klasse "done" setzt app.js). Grün statt Blau, damit es sich vom blauen Hover-Rand abhebt. */

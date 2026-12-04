@@ -65,7 +65,7 @@
    Zeichen „×“ je nach Schrift zu tief sitzt. Das Zeichen bleibt im HTML (font-size: 0), vorgelesen wird das aria-label. */
 .btn-close {
   position: relative; flex: none;
-  width: 1.75rem; height: 1.75rem; padding: 0;
+  width: var(--schliessen-groesse); height: var(--schliessen-groesse); padding: 0;
   border: none; border-radius: var(--r-s);
   background: transparent; color: var(--text-dim);
   font-size: 0;

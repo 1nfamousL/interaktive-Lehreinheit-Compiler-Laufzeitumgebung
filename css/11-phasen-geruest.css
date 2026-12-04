@@ -2,18 +2,18 @@
 /* Phasenanzeige, Seitenspalte und Raster-Markierungen der Übungen
    compiler-weg*.js. Baut auf den Roboter-Styles (10-roboter.css) auf. Die Zellgröße
    wird per Inline-Style aus JS gesetzt. */
-.robot-ue-phases { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: var(--fs-s); font-weight: 700; }
-.robot-ue-phase { padding: 0.375rem 0.75rem; border-radius: 999px; border: 1px solid var(--border); color: var(--text-dim); }
+.robot-ue-phases { display: flex; align-items: center; gap: var(--sp-10); margin: 0 0 var(--sp-10); font-size: var(--fs-s); font-weight: 700; }
+.robot-ue-phase { padding: var(--sp-6) var(--sp-12); border-radius: 999px; border: 1px solid var(--border); color: var(--text-dim); }
 .robot-ue-phase.active { border-color: var(--accent-text); background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--text); }
 .robot-ue-phase-sep { color: var(--text-dim); }
-.robot-ue-side { width: 18.75rem; flex: none; display: flex; flex-direction: column; gap: 16px; }
+.robot-ue-side { width: 18.75rem; flex: none; display: flex; flex-direction: column; gap: var(--sp-16); }
 .robot-ue-side[hidden], .robot-ue-result[hidden] { display: none; }
-.robot-ue-pal { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.robot-ue-pal { display: grid; grid-template-columns: 1fr; gap: var(--sp-10); }
 .robot-ue-pal .robot-mblock { cursor: grab; }
 .robot-mrow.robot-ue-active .robot-mblock-placed { box-shadow: 0 0 0 3px var(--accent-text); }
 .robot-ue-grid .robot-figure svg { width: 1.875rem; height: 2.1875rem; }
 .robot-rt-cell.robot-ue-visited { background: color-mix(in srgb, var(--ok) 18%, transparent); }
-.robot-ue-result { max-width: 28.75rem; border-radius: var(--r-l); padding: 14px 16px; font-size: var(--fs-l); line-height: 1.45; border: 1px solid var(--border); }
+.robot-ue-result { max-width: 28.75rem; border-radius: var(--r-l); padding: var(--pad-meldung-y) var(--pad-meldung-x); font-size: var(--fs-l); line-height: 1.45; border: 1px solid var(--border); }
 .robot-ue-result.robot-ue-ok { border-color: var(--meldung-erfolg-rand); background: var(--meldung-erfolg); }
 .robot-ue-result.robot-ue-err { border-color: color-mix(in srgb, var(--fehler-stark) 60%, transparent); background: color-mix(in srgb, var(--fehler-stark) 12%, transparent); }
 /* Hinweis wie .lex-result.lex-err: Rückmeldung auf einen Versuch in der Codegenerierung */
@@ -24,17 +24,17 @@
    Drag-Ghost). Neu sind das helle Hochsprachen-Fenster,
    die passive Speicher-/Registeranzeige, Farbe + Symbol pro Befehlsgruppe
    und die Bedienelemente im platzierten Baustein. */
-.cg-left { width: 18.75rem; flex: none; display: flex; flex-direction: column; gap: 16px; }
+.cg-left { width: 18.75rem; flex: none; display: flex; flex-direction: column; gap: var(--sp-16); }
 .cg-source {
   background: var(--quelltext-bg);
   color: var(--quelltext-text);
   border: 1px solid var(--border);  /* Rahmen wie .robot-card, die anderen Fenster der Übung */
   border-radius: var(--r-l);
-  padding: 22px 24px;
+  padding: var(--sp-24);
   min-height: 10rem;
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 }
-.cg-source-title { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: var(--fs-l); letter-spacing: .2px; color: var(--text); font-weight: 600; margin: 0 0 14px; }
+.cg-source-title { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: var(--fs-l); letter-spacing: .2px; color: var(--text); font-weight: 600; margin: 0 0 var(--sp-12); }
 /* "Programmspeicher" wie die übrigen Fensterüberschriften (Befehle,
    Datenspeicher, Register, Flag): fett, 17 px */
 .cg-build > .robot-ref-title, .lz-prog > .robot-ref-title { font-size: var(--fs-l); letter-spacing: .2px; }
@@ -44,17 +44,17 @@
 .cw-app > .robot-ue-phases .robot-ue-phase-sep { font-size: 1.5625rem; line-height: 1; }
 .cg-source-code { margin: 0; font: inherit; font-size: var(--fs-l); line-height: 1.6; white-space: pre-wrap; }
 /* Überschriften in Karten (Datenspeicher, Register, Flag, Rechenwerk): normale Schreibweise, fett, so groß wie "Befehle" */
-.cg-sub { font-size: var(--fs-l); letter-spacing: .2px; color: var(--text-dim); font-weight: 600; margin: 16px 2px 8px; }
-.robot-card h2 + .cg-sub { margin-top: 6px; }
-.robot-card > .cg-sub:first-child { margin-top: 2px; }
+.cg-sub { font-size: var(--fs-l); letter-spacing: .2px; color: var(--text-dim); font-weight: 600; margin: var(--sp-16) var(--sp-2) var(--sp-8); }
+.robot-card h2 + .cg-sub { margin-top: var(--sp-6); }
+.robot-card > .cg-sub:first-child { margin-top: var(--sp-2); }
 
 /* Speicher und Register: nur Anzeige, Werte kommen erst zur Laufzeit */
-.cg-mem-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-.cg-reg-row { display: flex; gap: 10px; }
-.cg-mem-cell { flex: 1; border: 1px solid var(--feld-rand); border-radius: var(--r-s); background: var(--fach); padding: 4px 0 6px; text-align: center; transition: .2s; }
+.cg-mem-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--sp-6); }
+.cg-reg-row { display: flex; gap: var(--sp-10); }
+.cg-mem-cell { flex: 1; border: 1px solid var(--feld-rand); border-radius: var(--r-s); background: var(--fach); padding: var(--sp-4) 0 var(--sp-6); text-align: center; transition: .2s; }
 .cg-mem-cell.highlight { background: var(--markierung-schreiben); border-color: var(--markierung-schreiben); }
 .cg-mem-cell.highlight .cg-mem-addr { color: var(--text-auf-farbe); }
-.cg-mem-addr, .cg-reg-name { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--fs-s); color: var(--text-dim); padding-bottom: 6px; }
+.cg-mem-addr, .cg-reg-name { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--fs-s); color: var(--text-dim); padding-bottom: var(--sp-6); }
 .cg-reg-name { font-size: var(--fs-m); font-weight: 700; padding-bottom: 0; }
 /* Registerzellen: Name mittig, gleiche Höhe wie die Flag-Zelle. Das leere
    Wertfeld wird ausgeblendet, bis der Laufzeitteil Werte anzeigt. */
@@ -74,20 +74,20 @@
    Bricht die Ablage bei wenig Platz unter den Programmspeicher um, bekommt
    sie eine Mindesthöhe, sonst wäre sie 0 px hoch. */
 .robot-stage.cg-stage { align-items: flex-start; }
-.cg-pair { display: flex; gap: 28px; flex-wrap: wrap; flex: 1 1 auto; min-width: 0; }
+.cg-pair { display: flex; gap: var(--gap-spalten); flex-wrap: wrap; flex: 1 1 auto; min-width: 0; }
 .cg-pal-side { position: relative; min-height: 20rem; }
 /* Nur senkrecht scrollen. scrollbar-gutter hält den Platz für die
    Scrollleiste immer frei, damit sich die Breite des Inhalts nicht ändert,
    wenn sie erscheint. */
 /* Ablage ohne Gruppenüberschriften: Gruppen nur durch Farbe und einen
    etwas größeren Abstand getrennt */
-.cg-pal-side .robot-ue-pal + .robot-ue-pal { margin-top: 18px; }
+.cg-pal-side .robot-ue-pal + .robot-ue-pal { margin-top: var(--sp-16); }
 .cg-pal-side h2 { font-size: var(--fs-l); font-weight: 600; }
 /* Programmspeicher mit mehr als 10 Zeilen (config.zeilen, Lektion 4.1):
    scrollt wie die Ablage nur senkrecht, sichtbar bleiben etwa 10 Zeilen
    (Zeile = 54 px Slot + 2 x 5 px Abstand). Da der Programmspeicher die Höhe
    des Paars vorgibt, ist die Ablage daneben genauso hoch. */
-.cg-rows-scroll, .lz-rows-scroll { position: relative; overflow-y: auto; overflow-x: hidden; scrollbar-gutter: stable; padding-right: 4px; }
+.cg-rows-scroll, .lz-rows-scroll { position: relative; overflow-y: auto; overflow-x: hidden; scrollbar-gutter: stable; padding-right: var(--sp-4); }
 .cg-rows-scroll { max-height: 40rem; }
 /* Laufzeit: Zeilen ohne Slot-Rahmen sind etwas niedriger (44 px + Abstand).
    In Kapitel 2–6 überschreibt compiler-weg-laufzeit-faecher.js die Höhe passend zur Folie. */
@@ -123,7 +123,7 @@
 .cw-app .pb-canvas > .pb-msg { top: var(--pad-l); right: var(--pad-l); }
 .cw-app .pb-tree-scroll { flex: 1 1 auto; height: 0; min-height: 18.75rem; overflow: auto; }
 /* Der Baum beginnt oben in der gepunkteten Fläche, mit kleinem Abstand statt 40px */
-.cw-app .pb-tree { padding-top: 16px; }
+.cw-app .pb-tree { padding-top: var(--sp-16); }
 /* Die Seitenleiste zählt für die Höhe der Zeile nicht mit (contain: size, ihre Breite steht
    fest). Sonst würde eine hohe Seitenleiste, etwa mit Symboltabelle in der semantischen
    Analyse, die Baumfläche über den Rand der Folie hinaus strecken. Ihr Inhalt ragt dann
@@ -144,10 +144,10 @@
 /* Kapitel 6 (compiler-weg.js): in allen Phasen ohne Symbol vor den Befehlen */
 .cw-app .cg-block::before { display: none; }
 /* Dasselbe Aussehen mitten im Satz (Lektion 1-2): <span class="cg-block cg-xfer cg-ohne-symbol cg-inline"> */
-.cg-block.cg-inline { display: inline-block; padding: 1px 8px; border-radius: var(--r-s); color: var(--text-auf-farbe); font-weight: 700; font-size: var(--fs-m); line-height: 1.5; }
+.cg-block.cg-inline { display: inline-block; padding: 1px var(--sp-8); border-radius: var(--r-s); color: var(--text-auf-farbe); font-weight: 700; font-size: var(--fs-m); line-height: 1.5; }
 /* Fach mit Zahl oder Adresse mitten im Satz (Lektion 1-2), wie .robot-mblock-placed.lz-fach in den Übungen */
-.lz-fach-inline { display: inline-block; padding: 1px 8px; border-radius: var(--r-s); background: var(--feld); border: 1px solid var(--feld-rand); color: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; font-size: var(--fs-m); line-height: 1.5; }
-.robot-mblock-placed.cg-block { flex-wrap: wrap; gap: 8px 10px; font-size: var(--fs-m); }
+.lz-fach-inline { display: inline-block; padding: 1px var(--sp-8); border-radius: var(--r-s); background: var(--feld); border: 1px solid var(--feld-rand); color: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; font-size: var(--fs-m); line-height: 1.5; }
+.robot-mblock-placed.cg-block { flex-wrap: wrap; gap: var(--sp-8) var(--sp-10); font-size: var(--fs-m); }
 .robot-mblock-placed.cg-block .robot-mblock-remove { margin-left: auto; }
 /* Bausteine, auf die sich ein Hinweis nach „Überprüfen“ bezieht: Hinweisfarbe wie die Meldung */
 .robot-mblock-placed.cg-err { box-shadow: 0 0 0 3px var(--meldung-hinweis-rand); }
@@ -161,7 +161,7 @@
    robot-movable/robot-dragging, siehe Roboter-Styles oben). */
 
 /* Bedienelemente im platzierten Baustein, angelehnt an .robot-mem-ref */
-.cg-field { font: inherit; font-size: var(--fs-m); font-weight: 700; color: var(--text-auf-farbe); background: color-mix(in srgb, var(--aufhellung) 55%, transparent); border: none; border-radius: var(--r-s); padding: 4px 6px; cursor: pointer; }
+.cg-field { font: inherit; font-size: var(--fs-m); font-weight: 700; color: var(--text-auf-farbe); background: color-mix(in srgb, var(--aufhellung) 55%, transparent); border: none; border-radius: var(--r-s); padding: var(--sp-4) var(--sp-6); cursor: pointer; }
 input.cg-field { width: 4rem; cursor: text; }
 .cg-field.cg-sel-mem { background: var(--feld-speicher); }
 .cg-field.cg-sel-line { background: var(--feld-zeile); }

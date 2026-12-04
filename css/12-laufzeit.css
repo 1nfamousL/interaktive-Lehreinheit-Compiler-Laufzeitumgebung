@@ -5,24 +5,24 @@
    Speicherzellen, Raster, Phasen-Chips aus 1.2). Lesen leuchtet blau,
    Schreiben gelb wie .memory-byte.highlight. */
 .lz-prog { flex: none; width: 23.75rem; min-width: 0; max-width: none; }
-.lz-row { position: relative; gap: 6px; }
+.lz-row { position: relative; gap: var(--sp-6); }
 .lz-row .robot-lineno { min-width: 0; }
 /* Pfeil liegt komplett im Innenabstand, damit die Zeilennummern bündig mit
    der Überschrift beginnen (-(Breite + gap)). */
-.lz-pc { width: 0.625rem; flex: none; margin-left: -16px; color: var(--accent-text); font-size: var(--fs-xs); visibility: hidden; }
+.lz-pc { width: 0.625rem; flex: none; margin-left: calc(-1 * (0.625rem + var(--sp-6))); color: var(--accent-text); font-size: var(--fs-xs); visibility: hidden; }
 .lz-row.robot-ue-active .lz-pc { visibility: visible; }
 .lz-row .robot-mslot { min-height: 2.75rem; }
-.lz-jump-label { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-size: var(--fs-s); font-weight: 700; color: var(--weiss); background: var(--befehl-sprung-symbol); border-radius: var(--r-s); padding: 3px 7px; pointer-events: none; }
+.lz-jump-label { position: absolute; right: var(--sp-8); top: 50%; transform: translateY(-50%); font-size: var(--fs-s); font-weight: 700; color: var(--weiss); background: var(--befehl-sprung-symbol); border-radius: var(--r-s); padding: var(--sp-2) var(--sp-6); pointer-events: none; }
 .lz-jump-label:empty { display: none; }
 .lz-row.lz-jump-target .robot-mblock-placed { box-shadow: 0 0 0 3px var(--markierung-sprung); }
 .lz-row.lz-error .robot-mblock-placed, .lz-row.lz-error .robot-mslot { box-shadow: 0 0 0 3px var(--fehler-stark); }
 
-.lz-mid { width: 20rem; flex: none; display: flex; flex-direction: column; gap: 16px; }
-.lz-cpu-grid { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; align-items: center; margin: 0 2px 14px; }
+.lz-mid { width: 20rem; flex: none; display: flex; flex-direction: column; gap: var(--sp-16); }
+.lz-cpu-grid { display: grid; grid-template-columns: auto 1fr; gap: var(--sp-8) var(--sp-12); align-items: center; margin: 0 var(--sp-2) var(--sp-12); }
 .lz-cpu-key { font-size: var(--fs-s); color: var(--text-dim); }
-.lz-cpu-val { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--fs-m); font-weight: 700; background: var(--feld); border: 1px solid var(--feld-rand); border-radius: var(--r-s); padding: 6px 10px; min-height: 2rem; }
-.lz-phases { display: flex; align-items: center; gap: 6px; font-size: var(--fs-s); font-weight: 700; flex-wrap: wrap; }
-.lz-phases .robot-ue-phase { padding: 0.3125rem 0.625rem; }
+.lz-cpu-val { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--fs-m); font-weight: 700; background: var(--feld); border: 1px solid var(--feld-rand); border-radius: var(--r-s); padding: var(--sp-6) var(--sp-10); min-height: 2rem; }
+.lz-phases { display: flex; align-items: center; gap: var(--sp-6); font-size: var(--fs-s); font-weight: 700; flex-wrap: wrap; }
+.lz-phases .robot-ue-phase { padding: var(--sp-4) var(--sp-10); }
 /* Kapitel 6: die Phasen stehen immer in einer Zeile, die CPU-Spalte ist so breit wie diese Zeile
    (min-content), mindestens aber 320px. Der Meldungstext darunter bricht weiter um. */
 .cw-app .lz-phases { flex-wrap: nowrap; }
@@ -30,14 +30,14 @@
 /* Das Programmspeicher-Fenster ist so hoch wie sein Inhalt und wird nicht auf die Höhe der
    anderen Spalten gestreckt */
 .cw-app .lz-prog { align-self: flex-start; }
-.lz-alu { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--fs-m); font-weight: 700; background: var(--feld); border: 1px solid var(--feld-rand); border-radius: var(--r-s); padding: 8px 10px; }
-.lz-msg { min-height: 2.625rem; margin-top: 12px; }
+.lz-alu { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--fs-m); font-weight: 700; background: var(--feld); border: 1px solid var(--feld-rand); border-radius: var(--r-s); padding: var(--sp-8) var(--sp-10); }
+.lz-msg { min-height: 2.625rem; margin-top: var(--sp-12); }
 
-.cg-mem-cell.lz-reg { min-height: 3rem; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4px 0; }
-.lz-reg .cg-mem-addr { font-size: var(--fs-s); font-weight: 700; padding-bottom: 2px; }
+.cg-mem-cell.lz-reg { min-height: 3rem; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: var(--sp-4) 0; }
+.lz-reg .cg-mem-addr { font-size: var(--fs-s); font-weight: 700; padding-bottom: var(--sp-2); }
 .cg-mem-cell.lz-flag { flex: 0 0 calc(50% - 5px); }
 .lz-val { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--fs-l); font-weight: 700; color: var(--text); }
-.lz-mem-note { margin-top: 10px; }
+.lz-mem-note { margin-top: var(--sp-10); }
 .cg-mem-cell.lz-read { background: color-mix(in srgb, var(--accent) 35%, transparent); border-color: var(--accent-text); }
 .cg-mem-cell.lz-write { background: var(--markierung-schreiben); border-color: var(--markierung-schreiben); }
 .cg-mem-cell.lz-write .cg-mem-addr, .cg-mem-cell.lz-write .lz-val{ color: var(--text-auf-farbe); }
@@ -49,8 +49,8 @@
    Adresse immer an derselben Stelle oben, der Wert darunter (auch wenn das Fach noch leer ist). */
 .lz-mid { --lz-feld: 3.25rem; }
 .lz-datengrid { grid-template-columns: repeat(5, var(--lz-feld)); }
-.cg-mem-cell.lz-feld { width: var(--lz-feld); height: var(--lz-feld); padding: 6px 0 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; }
-.lz-feld .cg-mem-addr { padding-bottom: 2px; }
+.cg-mem-cell.lz-feld { width: var(--lz-feld); height: var(--lz-feld); padding: var(--sp-6) 0 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; }
+.lz-feld .cg-mem-addr { padding-bottom: var(--sp-2); }
 .lz-cpu-val.lz-adr-box { width: var(--lz-feld); height: var(--lz-feld); padding: 0; display: flex; align-items: center; justify-content: center; }
 .lz-row.lz-pcrow .lz-pc { visibility: visible; }
 .lz-row.lz-lesen .robot-mblock-placed { box-shadow: 0 0 0 3px var(--markierung-lesen); }
@@ -64,20 +64,25 @@
 .robot-mblock-placed.lz-fach.lz-fach-adr, .lz-fach-inline.lz-fach-adr { color: var(--text-dim); }
 .lz-fach-neu { animation: lz-fach-ein .35s ease both; }
 @keyframes lz-fach-ein { from { opacity: 0; transform: translateX(-14px) scale(.92); } to { opacity: 1; transform: none; } }
-.lz-right { flex: none; display: flex; flex-direction: column; gap: 16px; max-width: 26.25rem; }
+.lz-right { flex: none; display: flex; flex-direction: column; gap: var(--sp-16); max-width: 26.25rem; }
 
 /* Steuerleiste unter dem Raster: oben das Tempo über die volle Breite,
    darunter zwei Button-Zeilen (.robot-actions, Buttons gleich breit) */
-.lz-controls { display: flex; flex-direction: column; gap: 12px; }
+.lz-controls { display: flex; flex-direction: column; gap: var(--sp-12); }
 .lz-controls button { flex: 1 1 0; min-width: 0; }
-/* Pfeil selbst gezeichnet (appearance: none), weil sich der Pfeil des nativen
-   <select> nicht vom Rand wegschieben lässt */
+/* Auswahlliste Tempo*/
+.lz-speed-wrap { --pfeil-box: 1.3rem; position: relative; display: flex; color: var(--text); }
+.lz-speed-wrap::after {
+  content: ""; position: absolute; right: var(--sp-12); top: 50%;
+  width: var(--pfeil-box); height: var(--pfeil-box); transform: translateY(-50%);
+  background-color: currentColor; mask: url("../assets/chevron-down.svg") no-repeat center / contain;
+  pointer-events: none;
+}
+/* rechts Platz für den Pfeil: Abstand zum Rand + Pfeil-Box + Abstand zum Text */
 .lz-speed {
-  font: inherit; font-size: var(--fs-m); padding: 12px 40px 12px 12px; border-radius: var(--r-m); color: var(--text); border: 1px solid var(--border); cursor: pointer;
+  flex: 1; min-width: 0;
+  font: inherit; font-size: var(--fs-m); padding: var(--sp-12) calc(var(--sp-12) + var(--pfeil-box) + var(--sp-4)) var(--sp-12) var(--sp-12); border-radius: var(--r-m); color: inherit; border: 1px solid var(--border); cursor: pointer;
   appearance: none; -webkit-appearance: none;
   background-color: var(--panel-2);
-  background-image: var(--lz-pfeil);
-  background-repeat: no-repeat;
-  background-position: right 18px center;
 }
 

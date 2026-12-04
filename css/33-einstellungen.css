@@ -2,7 +2,7 @@
 /* Gemeinsames Raster für alle Zeilen: Spalte 1 Beschriftungen (linksbündig), Spalte 2 Umschalter.
    Die Zeilen lösen sich per display: contents auf, damit beide Umschalter in derselben Spalte
    liegen und gleich breit werden (so breit wie der breiteste). */
-.einst-raster { display: grid; grid-template-columns: auto auto; align-items: center; column-gap: 28px; row-gap: var(--gap-l); }
+.einst-raster { display: grid; grid-template-columns: auto auto; align-items: center; column-gap: var(--sp-24); row-gap: var(--gap-l); }
 .einst-zeile { display: contents; }
 /* Strich zwischen zwei Einstellungen: über beide Spalten, aber nur so breit wie das Raster,
    also nicht bis an den Rand des Pop-ups */
@@ -10,7 +10,7 @@
 .einst-label { color: var(--text); font-size: var(--fs-l); font-weight: 600; }
 /* Zwei gleich breite Hälften (1fr 1fr), die breitere Beschriftung gibt die Breite vor */
 .theme-seg { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--border); border-radius: var(--r-m); overflow: hidden; background: var(--panel-2); }
-.theme-seg button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; font: inherit; font-size: var(--fs-l); font-weight: 500; padding: 0.5rem 1rem; border: none; background: transparent; color: var(--text-dim); cursor: pointer; transition: .15s; }
+.theme-seg button { display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-8); white-space: nowrap; font: inherit; font-size: var(--fs-l); font-weight: 500; padding: var(--sp-8) var(--sp-16); border: none; background: transparent; color: var(--text-dim); cursor: pointer; transition: .15s; }
 /* Sonne/Mond (ICON_HELL, ICON_DUNKEL in app.js): Schriftfarbe des Knopfs */
 .einst-icon { width: 1rem; height: 1rem; flex: none; }
 .theme-seg button + button { border-left: 1px solid var(--border); }
@@ -23,11 +23,11 @@
 
 /* Tastenkappe für Tastenkürzel (ZOOM_TEXT in app.js), gleiche Farbrollen wie .mini-knopf */
 .taste {
-  display: inline-block; min-width: 1.6em; padding: 1px 6px; box-sizing: border-box;
+  display: inline-block; min-width: 1.6em; padding: 1px var(--sp-6); box-sizing: border-box;
   border: 1px solid var(--border); border-bottom-width: 2px; border-radius: var(--r-s);
   background: var(--panel-2); color: var(--text);
   font: inherit; font-size: var(--fs-xs); font-weight: 600; line-height: 1.5; text-align: center;
 }
 /* Ein Tastenkürzel links in einer Hilfe-Zeile: Tasten nebeneinander */
-.tasten { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.tasten { display: inline-flex; align-items: center; gap: var(--sp-4); white-space: nowrap; }
 

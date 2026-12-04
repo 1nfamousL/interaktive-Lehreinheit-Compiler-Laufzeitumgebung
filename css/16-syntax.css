@@ -12,18 +12,18 @@
    Breite und min-width: 0 bleibt es bei der Breite der Folie, und nur
    .pb-tree-scroll scrollt. */
 .slide > div:has(> .pb-stage) { width: 100%; min-width: 0; }
-.pb-stage { display: flex; gap: 22px; flex-wrap: wrap; align-items: flex-start; }
-.pb-main { flex: 1; min-width: 21.25rem; display: flex; flex-direction: column; gap: 14px; }
+.pb-stage { display: flex; gap: var(--gap-spalten); flex-wrap: wrap; align-items: flex-start; }
+.pb-main { flex: 1; min-width: 21.25rem; display: flex; flex-direction: column; gap: var(--sp-16); }
 .pb-label { font-size: var(--fs-xs); font-weight: 600; color: var(--text-dim); }
 
-.pb-sidebar { width: 21.25rem; flex: none; display: flex; flex-direction: column; gap: 14px; }
+.pb-sidebar { width: 21.25rem; flex: none; display: flex; flex-direction: column; gap: var(--sp-16); }
 .pb-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: var(--r-l); }
-.pb-cell { display: flex; flex-direction: column; gap: 10px; padding: 16px 20px 18px; min-width: 0; }
+.pb-cell { display: flex; flex-direction: column; gap: var(--sp-10); padding: var(--sp-16) var(--sp-20); min-width: 0; }
 .pb-cell + .pb-cell { border-top: 1px solid var(--border); }
 
 .pb-tokens, .pb-tray { display: flex; align-items: center; }
 .pb-tokens { min-height: 3.625rem; }
-.pb-tray { flex-wrap: wrap; gap: 10px; align-content: center; }
+.pb-tray { flex-wrap: wrap; gap: var(--sp-10); align-content: center; }
 
 .pb-tok {
   position: relative;
@@ -31,7 +31,7 @@
   font-size: var(--fs-xl);
   font-weight: 600;
   min-width: 3em;
-  padding: 10px 20px;
+  padding: var(--sp-10) var(--sp-20);
   border-radius: var(--r-s);
   text-align: center;
   color: var(--text);
@@ -51,7 +51,7 @@ button.pb-tok { cursor: pointer; transition: box-shadow .12s; }
    die Farbe seiner Kategorie. Blau umrandet ist es erst, wenn es per Antippen ausgewählt ist (.sel). */
 .pb-tok.bad { border-color: var(--fehler-baum); background: color-mix(in srgb, var(--fehler-baum) 14%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--fehler-baum) 30%, transparent); }
 .pb-tok-end { color: var(--text-dim); font-size: var(--fs-l); font-style: italic; font-family: inherit; font-weight: 500; }
-span.pb-tok-end { padding: 10px 0; }
+span.pb-tok-end { padding: var(--sp-10) 0; }
 
 /* Alles, was man ziehen oder antippen kann. touch-action: none verhindert,
    dass der Browser beim Ziehen scrollt. */
@@ -70,7 +70,7 @@ span.pb-tok-end { padding: 10px 0; }
   text-transform: uppercase;
   letter-spacing: .04em;
   color: var(--text);
-  padding: 10px 20px;
+  padding: var(--sp-10) var(--sp-20);
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--panel);
@@ -103,7 +103,7 @@ span.pb-tok-end { padding: 10px 0; }
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 10px 20px;
+  padding: var(--sp-10) var(--sp-20);
   font-size: var(--fs-m);
   font-weight: 600;
   cursor: pointer;
@@ -114,19 +114,19 @@ span.pb-tok-end { padding: 10px 0; }
 .pb-errzone.off { opacity: .4; cursor: default; }
 /* Compiler-Weg (compiler-weg-syntax.js): rot, "Syntaxfehler melden", Größe wie die
    Knöpfe "Zurücksetzen" und "Syntaxregeln" darunter */
-.pb-errzone-cw { border-width: 1px; border-color: var(--fehler-knopf); color: var(--fehler-knopf); min-height: 0; padding: 12px; }
+.pb-errzone-cw { border-width: 1px; border-color: var(--fehler-knopf); color: var(--fehler-knopf); min-height: 0; padding: var(--sp-12); }
 .pb-errzone-cw.armed, .pb-dragging .pb-errzone-cw { background: color-mix(in srgb, var(--fehler-knopf) 10%, transparent); }
 .pb-errzone-cw.hot { background: color-mix(in srgb, var(--fehler-knopf) 25%, transparent); }
 /* Hover wie bei den Fehlerknöpfen der Semantik (.sem-fehlerknopf) */
 .pb-errzone-cw:hover:not(.off):not(.hot) { background: color-mix(in srgb, var(--fehler-knopf) 12%, transparent); }
 
-.pb-canvas { background: var(--panel-2); border: 1px solid var(--border); border-radius: var(--r-l); padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.pb-canvas { background: var(--panel-2); border: 1px solid var(--border); border-radius: var(--r-l); padding: var(--sp-16) var(--sp-20) var(--sp-20); display: flex; flex-direction: column; gap: var(--sp-12); min-width: 0; }
 /* "Syntaxregeln"/"Semantikregeln" über die volle Breite der Seitenleiste */
 .pb-btn-regeln { width: 100%; --btn-bg: var(--panel); --btn-pad: var(--sp-12); }
 
 /* Meldung unter dem Baum: der Platz bleibt immer reserviert, damit nichts
    springt. Ohne Meldung ist die Fläche unsichtbar. Farben wie .lex-result. */
-.pb-msg { min-height: 4rem; padding: 10px 16px; border-radius: var(--r-l); border: 1px solid transparent; display: flex; flex-direction: column; justify-content: center; gap: 2px; font-size: var(--fs-l); line-height: 1.45; }
+.pb-msg { min-height: 4rem; padding: var(--sp-10) var(--sp-16); border-radius: var(--r-l); border: 1px solid transparent; display: flex; flex-direction: column; justify-content: center; gap: var(--sp-2); font-size: var(--fs-l); line-height: 1.45; }
 .pb-kind { font-size: var(--fs-l); font-weight: 500; }
 .pb-msg.pb-err { border-color: var(--meldung-hinweis-rand); background: var(--meldung-hinweis); }
 .pb-msg.pb-err .pb-kind { color: var(--meldung-hinweis-titel); }
@@ -136,7 +136,7 @@ span.pb-tok-end { padding: 10px 0; }
 /* Compiler-Weg (compiler-weg-syntax.js): Meldung liegt oben rechts im Baumfenster und
    lässt sich mit dem X schließen. Deckender Hintergrund, weil der Baum darunter liegt. */
 .pb-canvas { position: relative; }
-.pb-canvas > .pb-msg { position: absolute; top: 12px; right: 12px; z-index: 5; min-height: 0; min-width: min(22rem, 90%); max-width: min(28.75rem, 90%); padding-right: 56px; box-shadow: 0 6px 20px color-mix(in srgb, var(--schatten) 35%, transparent); }
+.pb-canvas > .pb-msg { position: absolute; top: var(--sp-12); right: var(--sp-12); z-index: 5; min-height: 0; min-width: min(22rem, 90%); max-width: min(28.75rem, 90%); padding-right: var(--platz-schliessen); box-shadow: 0 6px 20px color-mix(in srgb, var(--schatten) 35%, transparent); }
 .pb-canvas > .pb-msg:not(.pb-err):not(.pb-ok) { display: none; }
 /* Hinweis zur Meldung wie in der Lexik (Knopf "Zeige Hinweis", dann Text) */
 .pb-msg > .lex-btn-hinweis { grid-column: 1 / -1; grid-row: 3; justify-self: start; }
@@ -155,7 +155,7 @@ span.pb-tok-end { padding: 10px 0; }
 }
 /* So breit wie der Inhalt, mindestens aber so breit wie die Fläche.
    position: relative, weil die Linien (.pb-wires) absolut darüber liegen. */
-.pb-tree { position: relative; width: max-content; min-width: 100%; display: flex; justify-content: center; padding: 40px 28px; }
+.pb-tree { position: relative; width: max-content; min-width: 100%; display: flex; justify-content: center; padding: 2.5rem var(--sp-24); }
 .pb-wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 .pb-wires path { fill: none; stroke: var(--text-dim); stroke-width: 1.5; stroke-linecap: round; }
 .pb-wires path.z { stroke: var(--accent-text); stroke-dasharray: 4 5; }
@@ -171,7 +171,7 @@ span.pb-tok-end { padding: 10px 0; }
 .lader-abbildung .lz-prog { width: 15rem; }
 .lader-abbildung .lader-daten .cg-mem-grid { grid-template-columns: var(--lz-feld); }
 .lader-pfeil { align-self: center; display: flex; flex-direction: column; align-items: center; font-size: 1.75rem; line-height: 1; color: var(--text-dim); }
-.lader-pfeil span { font-size: var(--fs-l); font-weight: 600; margin-bottom: 4px; }
+.lader-pfeil span { font-size: var(--fs-l); font-weight: 600; margin-bottom: var(--sp-4); }
 /* Abbildung abstrakter Syntaxbaum + Maschinencode im Lektionstext (2.5, Folie 4) untereinander */
 .codegen-abbildung { display: flex; flex-direction: column; align-items: flex-start; gap: var(--gap-l); }
 .codegen-abbildung .lz-prog { width: 23.75rem; }
@@ -192,11 +192,12 @@ span.pb-tok-end { padding: 10px 0; }
 /* .slide-split-figure svg (320px breit) soll die Linien-Ebene nicht treffen */
 .pb-abbildung .pb-wires { width: 100%; height: 100%; }
 
-.pb-n { display: flex; flex-direction: column; align-items: center; gap: 46px; }
-.pb-kids { display: flex; align-items: flex-start; gap: 18px; }
-.pb-kids.top { gap: 36px; }
+/* Baumgeometrie (Platz für die Linien zwischen den Ebenen): eigene Werte außerhalb der Skala, in rem, damit sie mit den Knoten wachsen */
+.pb-n { display: flex; flex-direction: column; align-items: center; gap: 2.875rem; }
+.pb-kids { display: flex; align-items: flex-start; gap: var(--sp-16); }
+.pb-kids.top { gap: var(--sp-32); }
 .pb-box { text-align: center; color: var(--text); }
-.pb-nt { padding: 9px 22px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel); font-weight: 600; font-size: var(--fs-m); text-transform: uppercase; letter-spacing: .04em; }
+.pb-nt { padding: var(--sp-8) var(--sp-20); border-radius: 999px; border: 1px solid var(--border); background: var(--panel); font-weight: 600; font-size: var(--fs-m); text-transform: uppercase; letter-spacing: .04em; }
 .pb-nt.open { border-color: var(--accent-text); }
 .pb-nt.ok { border-color: var(--ok); color: var(--ok); }
 .pb-nt.err { border-color: var(--fehler-baum); color: var(--fehler-baum); }
@@ -205,7 +206,7 @@ span.pb-tok-end { padding: 10px 0; }
   font-size: var(--fs-l);
   font-weight: 600;
   min-width: 4.75rem;
-  padding: 11px 16px;
+  padding: var(--sp-10) var(--sp-16);
   border-radius: var(--r-s);
   border: 1.5px solid var(--text-dim);
   background: var(--panel);
@@ -219,7 +220,7 @@ span.pb-tok-end { padding: 10px 0; }
   font-weight: 600;
   letter-spacing: .08em;
   line-height: 1.2;
-  margin-bottom: 2px;
+  margin-bottom: var(--sp-2);
   color: var(--text-dim);
 }
 .pb-wert { display: block; }
@@ -232,7 +233,7 @@ span.pb-tok-end { padding: 10px 0; }
   font-size: var(--fs-l);
   font-weight: 600;
   line-height: 1.3;
-  padding: 14px 22px;
+  padding: var(--sp-12) var(--sp-20);
   min-width: 9.75rem;
   transition: background .12s, border-color .12s;
 }

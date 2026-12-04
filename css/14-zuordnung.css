@@ -45,12 +45,12 @@
 /* Die Rückmeldung ist die Leiste der anderen Übungen (.cw-leiste, unten rechts über der Übung), hier mit X
    zum Schließen: rechts Platz dafür */
 /* Doppelte Klasse, weil .cw-leiste weiter unten im Stylesheet steht und mit seinem padding sonst gewinnen würde */
-.cw-leiste:is(.pz-leiste, .dd-leiste) { padding-right: 56px; }
+.cw-leiste:is(.pz-leiste, .dd-leiste) { padding-right: var(--platz-schliessen); }
 /* Aufbau wie in den Meldungen der Compiler-Phasen: Symbol und fester Titel (.meldung-titel) in der ersten Zeile,
    darunter der Satz, der Knopf "Zeige Hinweis" und der Hinweistext, alles ganz links (siehe .meldung-titel
    weiter unten). Die Leiste ist dafür eine Spalte; der Text darf dann keine Höhe (flex-basis) mehr aus der
    Zeilenansicht mitbringen. Der Hinweis bricht um und macht die Leiste beim Aufklappen nicht breiter (width: 0). */
-.cw-leiste:is(.pz-leiste, .dd-leiste) { flex-direction: column; align-items: stretch; justify-content: flex-start; flex-wrap: nowrap; gap: 8px; }
+.cw-leiste:is(.pz-leiste, .dd-leiste) { flex-direction: column; align-items: stretch; justify-content: flex-start; flex-wrap: nowrap; gap: var(--sp-8); }
 .cw-leiste:is(.pz-leiste, .dd-leiste) > .cw-leiste-text { flex: none; }
 .cw-leiste:is(.pz-leiste, .dd-leiste) > .lex-btn-hinweis { align-self: flex-start; margin: 0; }
 .cw-leiste:is(.pz-leiste, .dd-leiste) > .lex-hinweis-text { margin-top: 0; padding-left: 0; font-size: inherit; color: inherit; width: 0; min-width: 100%; }
@@ -61,11 +61,11 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 4px;
+  gap: var(--sp-4);
   /* Alle drei Arten sind gleich hoch, sonst springt die Leiste und mit ihr die ganze Übung, sobald eine Fehlerkarte
      kommt: Die Fehlerkarte (Etikett + Codezeile) ist die höchste, daran richtet sich die Mindesthöhe aus. */
   min-height: 4.4375rem;
-  padding: 10px 14px;
+  padding: var(--sp-10) var(--sp-12);
   border-radius: var(--r-m);
   border: 1.5px solid var(--pz-farbe);
   background: var(--panel);
@@ -91,8 +91,8 @@
   width: max-content;
   max-width: 16.25rem;
   min-height: 0;
-  padding: 5px 10px;
-  gap: 2px;
+  padding: var(--sp-4) var(--sp-10);
+  gap: var(--sp-2);
   opacity: .85;
   font-size: var(--fs-m);
   box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--schatten) 65%, transparent);
@@ -106,7 +106,7 @@
 /* Codezeile wie in den Lexik- und Codegenerierungsfenstern: dunkel auf Papier */
 .pz-codezeile {
   display: block;
-  padding: 4px 8px;
+  padding: var(--sp-4) var(--sp-8);
   border-radius: var(--r-s);
   background: var(--quelltext-bg);
   color: var(--quelltext-text);
@@ -122,14 +122,14 @@
 /* flex: 1 0 auto schiebt die Rückmeldung nach unten. Die Zeilen bleiben so hoch wie ihr Inhalt (align-content),
    die Blöcke werden also nicht bis zum Folienrand gestreckt. */
 /* margin-top hebt den Abstand der Übung (.pz, gap) zur Leiste wieder auf: Zwischen Karte und Strich der Gruppe
-   bleiben so nur der Innenabstand der Leiste und die halbe Zeilenhöhe der Beschriftung (zusammen etwa 15px). */
+   bleiben so nur der Innenabstand der Leiste und die halbe Zeilenhöhe der Beschriftung (zusammen etwa 13px). */
 .pz-weg { --pz-pfeil: 28px; flex: 1 0 auto; display: grid; grid-template-rows: auto auto auto; align-content: start; row-gap: var(--gap-m); margin-top: calc(-1 * var(--gap-l)); }
 .pz-klammer {
   grid-row: 1;
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 10px;
+  gap: var(--sp-10);
   color: var(--pz-gruppe);
   font-size: var(--fs-s);
   font-weight: 700;
@@ -160,7 +160,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 6px 12px;
+  padding: var(--sp-6) var(--sp-12);
   border-radius: var(--r-m);
   border: 1.5px dashed var(--pz-farbe);
   background: color-mix(in srgb, var(--pz-farbe) 6%, transparent);
@@ -192,7 +192,7 @@
   /* Kein gap und kein Innenrand außer oben über dem Titel: Titel, Strich und die beiden Kästen schließen bündig
      aneinander und mit dem Rahmen ab. overflow: hidden, damit die Ecken des letzten Kastens den runden Rahmen
      nicht durchstoßen. */
-  padding: 10px 0 0;
+  padding: var(--sp-10) 0 0;
   overflow: hidden;
   border-radius: var(--r-l);
   border: 1.5px solid var(--border);
@@ -207,7 +207,7 @@
 /* Strich unter dem Titel über die ganze Breite des Blocks (der Block hat links und rechts kein Padding), damit er
    sich wie ein Fenster mit Kopfzeile anfühlt, in das man etwas einfügt */
 .pz-titel {
-  padding: 0 10px 8px;
+  padding: 0 var(--sp-10) var(--sp-8);
   border-bottom: 1px solid var(--border);
   font-size: var(--fs-m);
   font-weight: 600;
@@ -224,20 +224,20 @@
 .pz-liste {
   display: flex;
   flex-direction: column;
-  padding: 2px 8px;
+  padding: var(--sp-2) var(--sp-8);
   border-radius: 0; /* eckig: Die Kästen schließen bündig an Strich, Nachbarkasten und Rahmen an (der Block schneidet die Ecken ab) */
   border: 1px solid var(--border);
   border-left: 3px solid var(--pz-farbe);
   background: var(--panel);
 }
 .pz-liste:empty { display: none; }
-.pz-liste .pz-chip { padding: 6px 0; border: 0; border-radius: 0; background: none; }
+.pz-liste .pz-chip { padding: var(--sp-6) 0; border: 0; border-radius: 0; background: none; }
 .pz-liste .pz-chip + .pz-chip { border-top: 1px solid var(--border); }
 .pz-chip {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  padding: 6px 8px;
+  gap: var(--sp-4);
+  padding: var(--sp-6) var(--sp-8);
   border-radius: var(--r-s);
   border: 1px solid var(--border);
   border-left: 3px solid var(--pz-farbe);
@@ -250,7 +250,7 @@
 }
 .pz-chip .pz-etikett { font-size: var(--fs-m); font-weight: 500; }
 /* Auf der Karte oben knapperes Padding in der Codezeile, damit die Fehlerkarte nicht höher wird als die anderen */
-.pz-karte .pz-codezeile { padding: 2px 8px; }
+.pz-karte .pz-codezeile { padding: var(--sp-2) var(--sp-8); }
 /* 13px: bewusster Wert zwischen --fs-xs und --fs-s (Wunsch), steht außerhalb der Skala */
 .pz-chip .pz-codezeile { font-size: 0.8125rem; font-weight: 400; }
 

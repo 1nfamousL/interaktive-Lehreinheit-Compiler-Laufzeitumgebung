@@ -12,7 +12,7 @@
   color: var(--quelltext-text);
   border: 2px solid transparent;
   border-radius: var(--r-l);
-  padding: 20px 24px;
+  padding: var(--sp-20) var(--sp-24);
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   font-size: var(--fs-l);
   line-height: 1.7;
@@ -28,7 +28,7 @@
 .cw-app .lex-code { width: calc(100ch + 56px); max-width: 100%; }
 .cw-eingabe::placeholder { color: var(--papier-platzhalter); }
 /* Knöpfe der Quellcode-Phase: rechts neben dem Eingabefeld, ohne eigenes Fenster */
-.cw-quelle-knoepfe { width: 16.875rem; flex: none; display: flex; flex-direction: column; gap: 10px; }
+.cw-quelle-knoepfe { width: 16.875rem; flex: none; display: flex; flex-direction: column; gap: var(--sp-10); }
 .cw-quelle-knoepfe button { flex: none; }
 
 /* Ergebnis der Phase mit den Knöpfen, wie es weitergeht. Klebt am unteren Rand der Folie
@@ -37,13 +37,13 @@
    am rechten Rand */
 /* Die Leiste liegt über der Übung und nimmt ihr keinen Platz weg: Der Anker ist 0 px hoch und
    klebt am unteren Rand der Folie (sticky), die Leiste hängt absolut an ihm, unten rechts. */
-.cw-leiste-anker { position: sticky; bottom: 12px; z-index: 20; height: 0; }
+.cw-leiste-anker { position: sticky; bottom: var(--sp-12); z-index: 20; height: 0; }
 /* Variante für Übungen mit Ablage rechts (Diagramm 1.3): Die Leiste liegt unten links, die Ablage bleibt frei */
 .cw-leiste-anker--links .cw-leiste { right: auto; left: 0; }
 /* Mindestbreite, damit auch eine kurze Meldung wie "Das passt hier nicht." nicht schmal wirkt (die Meldungen in
    Lexik, Syntax und Semantik haben 22rem, .lex-result und .pb-msg) */
 .cw-leiste.dd-leiste { min-width: min(20rem, 100%); }
-.cw-leiste { position: absolute; right: 0; bottom: 0; box-shadow: 0 -4px 20px color-mix(in srgb, var(--schatten) 35%, transparent); width: max-content; max-width: min(56.25rem, 100%); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 14px 16px; border-radius: var(--r-l); border: 1px solid var(--border); background: var(--panel); font-size: var(--fs-l); line-height: 1.45; }
+.cw-leiste { position: absolute; right: 0; bottom: 0; box-shadow: 0 -4px 20px color-mix(in srgb, var(--schatten) 35%, transparent); width: max-content; max-width: min(56.25rem, 100%); display: flex; align-items: center; justify-content: space-between; gap: var(--sp-16); flex-wrap: wrap; padding: var(--pad-meldung-y) var(--pad-meldung-x); border-radius: var(--r-l); border: 1px solid var(--border); background: var(--panel); font-size: var(--fs-l); line-height: 1.45; }
 .cw-leiste.cw-ok { border-color: var(--meldung-erfolg-rand); background: var(--meldung-erfolg); }
 /* Orange: ein Hinweis nach einem falschen Zug (Phasen-Zuordnung, Lektion 6.1) */
 .cw-leiste.cw-hinweis { border-color: var(--meldung-hinweis-rand); background: var(--meldung-hinweis); }
@@ -57,9 +57,9 @@
 .cw-reset-btn, .cw-schritt-btn, .cw-loesen-btn { flex: none; margin-left: auto; }
 /* Zwischen den Knöpfen --gap-l: Die Zeile hat selbst 10px gap, der Rest kommt als Rand dazu */
 .cw-loesen-btn:not([hidden]) ~ .cw-schritt-btn, .cw-loesen-btn:not([hidden]) ~ .cw-reset-btn,
-.cw-schritt-btn:not([hidden]) ~ .cw-reset-btn { margin-left: calc(var(--gap-l) - 10px); }
+.cw-schritt-btn:not([hidden]) ~ .cw-reset-btn { margin-left: calc(var(--gap-l) - var(--sp-10)); }
 .cw-leiste-text { flex: 1 1 16.25rem; }
-.cw-leiste-knoepfe { display: flex; gap: 10px; flex-wrap: wrap; }
+.cw-leiste-knoepfe { display: flex; gap: var(--sp-10); flex-wrap: wrap; }
 .cw-leiste-knoepfe button { flex: none; --btn-pad: var(--sp-10) var(--sp-20); }
 /* Umriss-Knöpfe auf getöntem Grund: hellerer Rahmen, sonst verschwinden sie. .btn--accent bleibt unberührt */
 .cw-leiste-knoepfe, .cw-wechsel-knoepfe, .cw-beispiel {
@@ -78,7 +78,7 @@
 /* Statt Pfeilen verbindet ein Strich die Rahmen der Phasen (wie die Folienpunkte in der
    Navigation). Der Pfeil steht noch im HTML, wird aber ausgeblendet (font-size: 0); der
    negative Rand hebt den Abstand der Zeile (gap) auf, damit der Strich an beide Rahmen stößt. */
-.cw-app > .robot-ue-phases .robot-ue-phase-sep { flex: none; width: var(--gap-l); height: 2px; font-size: 0; background: var(--border); margin: 0 -10px; }
+.cw-app > .robot-ue-phases .robot-ue-phase-sep { flex: none; width: var(--gap-l); height: 2px; font-size: 0; background: var(--border); margin: 0 calc(-1 * var(--sp-10)); }
 /* Phasen (Navigation) und Knöpfe (Aktionen) als zwei Gruppen: zwischen der letzten Phase und
    dem ersten Knopf der doppelte Abstand (Gap + Rand), auch wenn die Leiste eng wird. */
 .cw-app > .robot-ue-phases .robot-ue-phase:has(+ .cw-loesen-btn) { margin-right: var(--gap-m); }
@@ -90,8 +90,8 @@
   /* min-content: Die Knopfzeile bricht nicht um und gibt so die Breite vor, der Text
      bricht auf genau diese Breite um */
   position: absolute; z-index: 30; width: min-content; max-width: 100%;
-  display: flex; flex-direction: column; gap: 12px;
-  padding: 14px 16px; border-radius: var(--r-l);
+  display: flex; flex-direction: column; gap: var(--sp-12);
+  padding: var(--pad-meldung-y) var(--pad-meldung-x); border-radius: var(--r-l);
   /* Neutral wie ein Pop-up, keine Hinweisfarbe: Die Rückfrage ist keine Rückmeldung */
   border: 1px solid var(--border); background: var(--panel);
   box-shadow: 0 8px 24px color-mix(in srgb, var(--schatten) 45%, transparent);
@@ -103,8 +103,8 @@
   grid-column: 1 / -1;
   /* Zählt für die Breite des Pop-ups nicht mit, füllt nur die Breite der Zeilen darüber */
   width: 0; min-width: 100%; box-sizing: border-box;
-  display: flex; flex-direction: column; gap: 12px;
-  padding: 14px 16px; border-radius: var(--r-l);
+  display: flex; flex-direction: column; gap: var(--sp-12);
+  padding: var(--pad-meldung-y) var(--pad-meldung-x); border-radius: var(--r-l);
   /* Wie eine Hinweis-Meldung: gelb getönt, Warndreieck vor dem Text (siehe „Symbole in
      Rückmeldungen“), weil hier etwas gelöscht wird */
   border: 1px solid var(--meldung-hinweis-rand); background: var(--meldung-hinweis);
@@ -113,6 +113,6 @@
 /* Beide Knöpfe gleich breit über die ganze Breite der Rückfrage */
 .rueckfrage .cw-wechsel-knoepfe { display: grid; grid-template-columns: 1fr 1fr; }
 .cw-wechsel-text { font-size: var(--fs-l); line-height: 1.4; }
-.cw-wechsel-knoepfe { display: flex; gap: 10px; white-space: nowrap; }
+.cw-wechsel-knoepfe { display: flex; gap: var(--sp-10); white-space: nowrap; }
 .cw-wechsel-knoepfe button { flex: none; --btn-pad: var(--sp-8) var(--sp-16); }
 

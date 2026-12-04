@@ -10,12 +10,12 @@
   align-items: center;
   text-align: center;
   /* Der Inhalt (Titel bis Daten-Buttons) steht mittig zwischen dem oberen Rahmen und der
-     Terminal-Zeile (.tp, hier im Fluss ganz unten): oben kein Innenabstand, unten 18px bis zum
+     Terminal-Zeile (.tp, hier im Fluss ganz unten): oben kein Innenabstand, unten 16px bis zum
      Rand. Der Titel (.mt) und die Daten-Buttons (.progress-tools) haben je einen automatischen
      Außenabstand zur freien Seite und teilen sich den Restplatz gleichmäßig. Bei niedrigen
      Fenstern gibt es keinen Restplatz, dann scrollt #app (kein Abschneiden oben). */
   padding-top: 0;
-  padding-bottom: 18px;
+  padding-bottom: var(--sp-16);
 }
 #app:has(#btnStart) > .mt { margin-top: auto; }
 #app:has(#btnStart) > .progress-tools { margin-bottom: auto; }
@@ -23,19 +23,19 @@
 /* Hilfe + Zahnrad oben rechts im Hauptmenü, gleiche Buttons wie in der
    Kopfzeile von Kapitelübersicht und Lektion (.head-actions), nur absolut in
    die Ecke gesetzt. */
-.menu-head-actions { position: absolute; top: 18px; right: 18px; margin-left: 0; }
+.menu-head-actions { position: absolute; top: var(--sp-16); right: var(--sp-16); margin-left: 0; }
 
 /* Terminal-Zeile unten links im Hauptmenü (js/terminal-prompt.js). Sie steht als letztes Element
-   im Fluss von #app (flex), damit der Abstand zum Inhalt aus ihrer echten Höhe folgt. Links 18px
-   vom Rand (Innenabstand von #app abgezogen). margin-top: der Gap von #app (14px) minus 2px, die
+   im Fluss von #app (flex), damit der Abstand zum Inhalt aus ihrer echten Höhe folgt. Links 16px
+   vom Rand (Innenabstand von #app abgezogen). margin-top: der Gap von #app (16px) minus 2px, die
    der obere Rahmen beim Abstand "Rahmen bis Titel" dazugibt: so sind der Abstand Rahmen bis Titel
    und der Abstand Daten-Buttons bis Zeile gleich groß. */
 .tp {
   align-self: flex-start;
-  margin: -12px 0 0 calc(18px - var(--pad-l));
-  max-width: calc(100% - 2 * (18px - var(--pad-l)));
+  margin: calc(2px - var(--sp-16)) 0 0 calc(var(--sp-16) - var(--pad-l));
+  max-width: calc(100% - 2 * (var(--sp-16) - var(--pad-l)));
   display: flex;
-  gap: 12px;
+  gap: var(--sp-12);
   overflow: hidden;
   white-space: nowrap;
   font-family: var(--mono);
@@ -50,7 +50,7 @@
   display: inline-block;
   width: .6em;
   height: 1.15em;
-  margin-left: 4px;
+  margin-left: var(--sp-4);
   vertical-align: text-bottom;
   background: var(--tp-gruen);
   animation: tp-blinken 1s steps(1) infinite;
@@ -139,7 +139,7 @@
 .menu-actions {
   display: flex;
   flex-direction: column;
-  gap: 13px;
+  gap: var(--sp-12);
   width: min(clamp(13.75rem, 22vw, 26.25rem), 100%);
   margin-top: calc(4 * var(--mt-luecke));
 }
@@ -147,8 +147,8 @@
 /* Buttons: .btn (02-buttons.css), hier nur die Anordnung */
 .progress-tools {
   display: flex;
-  gap: 10px;
-  margin-top: 14px;
+  gap: var(--sp-10);
+  margin-top: var(--sp-12);
   width: min(clamp(13.75rem, 22vw, 26.25rem), 100%);
 }
 .progress-tools > .btn { flex: 1; }

@@ -3,14 +3,14 @@
    Erste Zeile die Titel, zweite Zeile die Inhalte; Pfeile und Compiler-Quadrat stehen
    mittig zu den Inhalten. width: fit-content wie bei .memory-box, sonst streckt das Grid
    als Flex-Kind von .slide-centered auf die volle Breite. */
-.fluss { display: grid; grid-template-columns: repeat(5, auto); column-gap: 24px; row-gap: 10px; align-items: center; width: fit-content; }
+.fluss { display: grid; grid-template-columns: repeat(5, auto); column-gap: var(--sp-24); row-gap: var(--sp-10); align-items: center; width: fit-content; }
 .fluss-pfeil { font-size: 2rem; line-height: 1; color: var(--text-dim); }
 /* Sprache ohne Rahmen (1-3, Compiler-Folie): Rolle klein und grau, darunter der Name der Sprache */
-.fluss-sprache { display: flex; flex-direction: column; gap: 4px; }
+.fluss-sprache { display: flex; flex-direction: column; gap: var(--sp-4); }
 .fluss-rolle { font-size: var(--fs-l); font-weight: 600; color: var(--text-dim); }
 .fluss-name { font-size: var(--fs-l); font-weight: 600; }
 /* Rahmen um eine Station des Ablaufs (1-3, Compiler-Folie) */
-.fluss-rahmen { border: 2px solid var(--text); border-radius: var(--r-l); padding: 14px 18px; }
+.fluss-rahmen { border: 2px solid var(--text); border-radius: var(--r-l); padding: var(--sp-12) var(--sp-16); }
 /* Ablauf-Folie (1-3): vier Kästen mit Pfeilen in einer Zeile. Der Kasten wächst mit dem
    Wort mit (Maschinencode ist breiter als 120px). */
 .fluss-kurz { grid-template-columns: repeat(7, auto); }
@@ -36,7 +36,7 @@
 /* Codezeile mit farbigem Balken links, in der Farbe des zugehörigen Maschinenbefehls
    (Lektion 1-2, Gegenüberstellung Quellcode / Maschinencode). Farben wie .cg-xfer,
    .cg-move und .cg-halt. */
-.zeile { display: block; border-left: 4px solid var(--border); padding: 1px 0 1px 10px; margin: 3px 0; }
+.zeile { display: block; border-left: 4px solid var(--border); padding: 1px 0 1px var(--sp-10); margin: var(--sp-4) 0; }
 
 .slide-figure { width: 16.25rem; flex: none; }
 .slide-figure svg, .slide-figure img { width: 100%; height: auto; display: block; border-radius: var(--r-m); }
@@ -58,16 +58,16 @@
 /* Optional (Zusatzklasse): feste Zeilenbreite für Absätze, damit der Umbruch nicht von der
    Fensterbreite abhängt und man keine <br> von Hand setzen muss. Bisher nur Lektion 1-1. */
 .slide-centered.slide-lesbar p { max-width: 100ch; }
-/* Liste um den Einzug (22px) breiter, damit der Text gleich lang wird wie bei den Absätzen */
-.slide-centered.slide-lesbar :is(ul, ol) { max-width: calc(100ch + 22px); }
-.slide-centered :is(ul, ol) { margin: 0; padding-left: 22px; }
+/* Liste um den Einzug (24px) breiter, damit der Text gleich lang wird wie bei den Absätzen */
+.slide-centered.slide-lesbar :is(ul, ol) { max-width: calc(100ch + 24px); }
+.slide-centered :is(ul, ol) { margin: 0; padding-left: var(--sp-24); }
 .slide-centered li { line-height: 1.75; font-size: var(--fs-l); }
 
 /* Kleine, echte Inline-SVGs (Kreis/Quadrat mit Beschriftung), um ein
    einzelnes Wort mitten im Satz visuell hervorzuheben (siehe Folie
    "Grundmodell eines Programms" in data/lektionen/1-1.js), statt dafür
    eine separate Abbildung unterhalb des Textes zu brauchen. */
-.inline-shape-svg { width: 4.5rem; height: 4.5rem; vertical-align: middle; margin: -6px 2px; }
+.inline-shape-svg { width: 4.5rem; height: 4.5rem; vertical-align: middle; margin: calc(-1 * var(--sp-6)) var(--sp-2); }
 /* "Machen mit Sachen" (1.1, Folie 1): 260 x 190 Einheiten der viewBox, die Schrift im SVG
    (font-size 17) wächst über die Breite mit, daher rem für die Breite, Höhe folgt der viewBox. */
 .machen-sachen-svg { width: 16.25rem; height: auto; }
@@ -87,15 +87,15 @@
   display: flex;
   align-items: center;
   width: fit-content;
-  gap: 32px;
+  gap: var(--sp-32);
   border: 2px solid var(--linie-grafik);
   border-radius: var(--r-m);
-  padding: 20px 28px;
+  padding: var(--sp-20) var(--sp-24);
 }
 .cpu-loop svg { flex: none; }
 .cpu-loop-cpu { width: 6.875rem; height: 6.875rem; }
 .cpu-loop-arrow { width: 4.375rem; height: 5.5rem; }
-.cpu-loop-steps { display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+.cpu-loop-steps { display: flex; flex-direction: column; justify-content: center; gap: var(--sp-16); }
 .cpu-loop-steps p { font-weight: 600; }
 
 /* Speicher-/Adressdiagramm: eckig umrandete Box mit Byte-Gruppen und
@@ -106,9 +106,9 @@
 /* width: fit-content, weil .memory-box sonst als Flex-Kind von
    .slide-centered (align-items: normal = stretch) auf die volle
    Zeilenbreite gestreckt würde, statt sich an den Inhalt anzupassen. */
-.memory-box { display: inline-flex; width: fit-content; gap: 20px; border: 2px solid var(--text); padding: 14px 22px; }
-.memory-col { display: flex; flex-direction: column; align-items: center; gap: 5px; }
-.memory-byte { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--fs-m); font-weight: 600; padding: 1px 4px; border-radius: var(--r-s); }
+.memory-box { display: inline-flex; width: fit-content; gap: var(--sp-20); border: 2px solid var(--text); padding: var(--sp-12) var(--sp-20); }
+.memory-col { display: flex; flex-direction: column; align-items: center; gap: var(--sp-4); }
+.memory-byte { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--fs-m); font-weight: 600; padding: 1px var(--sp-4); border-radius: var(--r-s); }
 .memory-byte.highlight { background: var(--markierung-schreiben); color: var(--text-auf-farbe); }
 .memory-addr { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--fs-m); color: var(--text-dim); }
 /* Durchgehender Speicher wie der Datenspeicher der Übungen (.cg-mem-cell): Rahmen und Füllung
@@ -117,8 +117,8 @@
    die Füllung der markierten Zelle an den Ecken ab). Ein beschriebenes Fach (.highlight) füllt
    die ganze Zelle wie .lz-write. */
 .memory-box--fach { gap: 0; padding: 0; border: 1px solid var(--feld-rand); border-radius: var(--r-s); background: var(--fach); overflow: hidden; }
-.memory-box--fach .memory-col { min-width: 3.25rem; padding: 4px 14px 6px; gap: 6px; }
-.memory-box--fach .memory-col:not(:has(.memory-addr)) { padding-block: 10px; }
+.memory-box--fach .memory-col { min-width: 3.25rem; padding: var(--sp-4) var(--sp-12) var(--sp-6); gap: var(--sp-6); }
+.memory-box--fach .memory-col:not(:has(.memory-addr)) { padding-block: var(--sp-10); }
 .memory-box--fach .memory-col + .memory-col { border-left: 1px solid var(--feld-rand); }
 .memory-box--fach .memory-addr { order: -1; font-size: var(--fs-s); }
 .memory-box--fach .memory-byte { font-size: var(--fs-l); font-weight: 700; padding: 0; color: var(--text); }
@@ -134,7 +134,7 @@
    für künftige Folien mit demselben Muster (siehe Folie "Machen -
    Ablauf, Bearbeiten" in data/lektionen/1-1.js). Bricht auf schmalen
    Fenstern per flex-wrap untereinander um. */
-.slide-split { display: flex; gap: 28px; width: 100%; flex-wrap: wrap; align-items: flex-start; }
+.slide-split { display: flex; gap: var(--gap-spalten); width: 100%; flex-wrap: wrap; align-items: flex-start; }
 .slide-split-text { flex: 1; min-width: 15rem; }
 .slide-split-figure { flex: none; }
 /* Unterschrift unter einer Abbildung (Lektion 2.3, Syntaxbaum) */
@@ -142,13 +142,13 @@
 .slide-split-figure .slide-code { margin: var(--gap-m) auto 0; }
 .slide-split-figure svg { display: block; width: 20rem; height: auto; max-width: 100%; }
 /* Speichermodell (1-2, Programm- und Datenspeicher) als eigene Spalte: Programmspeicher oben, Datenspeicher darunter */
-.slide-split-figure .robot-stage { flex-direction: column; flex-wrap: nowrap; gap: 16px; }
+.slide-split-figure .robot-stage { flex-direction: column; flex-wrap: nowrap; gap: var(--sp-16); }
 .slide-split-figure .lz-mid { width: 23.75rem; }
 /* Speicheraufteilung (1.2, Folie 6): erster Textblock oben links neben dem Datenspeicher,
    Programmspeicher ganz rechts über beide Zeilen, der zweite Textblock hat die untere Zeile für
    sich (unter Text und Datenspeicher). Die zweite Zeile ist 1fr: Die Höhe des Programmspeichers
    wird dort aufgefangen, sonst würde die erste Zeile wachsen und der zweite Text nach unten rutschen. */
-.robot-stage.speicher-raster { display: grid; grid-template-columns: 1fr auto auto; grid-template-rows: auto 1fr; column-gap: 2rem; row-gap: var(--gap-l); width: 100%; align-items: start; }
+.robot-stage.speicher-raster { display: grid; grid-template-columns: 1fr auto auto; grid-template-rows: auto 1fr; column-gap: var(--sp-32); row-gap: var(--gap-l); width: 100%; align-items: start; }
 /* width: 0 + min-width: 100%: der obere Text füllt seine Spalte, trägt aber nichts zur Breite bei.
    Die Breite der ersten Spalte kommt so allein vom unteren Text (er reicht über Spalte 1 und 2),
    der obere bricht auf den Rest neben dem Datenspeicher um. */
@@ -156,7 +156,7 @@
 .speicher-raster > .lz-mid { grid-area: 1 / 2 / 2 / 3; width: 22rem; }
 .speicher-raster > .lz-prog { grid-area: 1 / 3 / 3 / 4; }
 .speicher-raster > .speicher-text-unten { grid-area: 2 / 1 / 3 / 3; }
-.slide-split-figure .robot-stage.modell-cpu-spalte { display: grid; grid-template-columns: 23.75rem 20rem; grid-template-rows: auto 1fr; gap: 16px 28px; align-items: start; }
+.slide-split-figure .robot-stage.modell-cpu-spalte { display: grid; grid-template-columns: 23.75rem 20rem; grid-template-rows: auto 1fr; gap: var(--sp-16) var(--gap-spalten); align-items: start; }
 .modell-cpu-spalte .lz-mid { display: contents; }
 .modell-cpu-spalte .lz-prog { grid-column: 1; grid-row: 1 / span 2; }
 .modell-cpu-spalte .lz-mid > .robot-card:not(.lz-cpu) { grid-column: 2; grid-row: 2; }

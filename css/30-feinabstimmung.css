@@ -51,7 +51,7 @@
 .cw-app .lz-right > :not(.robot-rt-grid-wrap) { width: 0; min-width: 100%; }
 
 /* Codegenerierung und Laufzeit in Kapitel 6: überall derselbe Abstand zwischen Überschrift und
-   Inhalt. Beim Maschinencode bringt die erste Zeile 5px eigenen Innenabstand mit, der zählt mit. */
+   Inhalt. Beim Maschinencode bringt die erste Zeile 4px eigenen Innenabstand mit, der zählt mit. */
 .cw-app .cg-source-title, .cw-app .robot-card h2, .cw-app .cg-sub { margin-bottom: var(--abstand-titel); }
 .cw-app .cg-build > .robot-ref-title, .cw-app .lz-prog > .robot-ref-title { margin-bottom: var(--abstand-titel); }
 .cw-app .lz-mem-note { margin-top: 0; }
@@ -61,9 +61,9 @@
 .cw-app .robot-stage.cg-stage, .cw-app .cg-pair, .cw-app .cg-stage .robot-ue-side,
 .cw-app .cg-pal-side .robot-ue-pal, .cw-app .cg-stage .cg-mem-grid, .cw-app .cg-stage .cg-reg-row { gap: var(--gap-l); }
 .cw-app .cg-build .robot-mrow { gap: var(--gap-l); padding: 0; }
-/* Quellcode-Phase: 15px Innenabstand im Eingabefeld, 15px zu den Knöpfen und zwischen ihnen */
+/* Quellcode-Phase: 16px Innenabstand im Eingabefeld, 16px zu den Knöpfen und zwischen ihnen */
 .cw-app .cw-eingabe { padding: var(--pad-l); }
-/* Auch in der Lexik 15px zwischen Textfeld und Seitenleiste.
+/* Auch in der Lexik 16px zwischen Textfeld und Seitenleiste.
    nowrap: wird die Folie schmaler, schrumpft zuerst das Textfeld (.lex-main, bis min-width) statt
    dass Knöpfe bzw. Seitenleiste darunter umbrechen. Ein flex-wrap bricht um, bevor irgendein
    Element schrumpft, weil es mit seiner Wunschbreite (hier 90 bzw. 100 Zeichen) rechnet. */
@@ -80,7 +80,7 @@
 .cw-app .sem-bereich { padding: var(--pad-l); }
 .cw-app .sem-gruppe { gap: var(--abstand-titel); }
 /* An Trennlinien zwischen zwei Bereichen insgesamt --gap-l: je die Hälfte (7,5px) über und unter
-   der 1px-Linie statt je 15px Innenabstand. Außen behalten die Bereiche --pad-l. */
+   der 1px-Linie statt je 16px Innenabstand. Außen behalten die Bereiche --pad-l. */
 .cw-app { --halb-trenn: calc((var(--gap-l) - 1px) / 2); }
 .cw-app .pb-cell + .pb-cell, .cw-app .sem-scroll > .pb-cell:first-child { padding-top: var(--halb-trenn); }
 .cw-app .pb-cell-regeln + .pb-cell { padding-top: var(--pad-l); }
@@ -150,7 +150,7 @@
 
 
 .cw-app .lz-row { gap: var(--gap-l); }
-.cw-app .lz-row .lz-pc { margin-right: calc(6px - var(--gap-l)); }
+.cw-app .lz-row .lz-pc { margin-right: calc(var(--sp-6) - var(--gap-l)); }
 .cw-app .robot-mblock-placed, .cw-app .cg-stage .robot-mblock { padding: var(--gap-m); }
 
 .cw-app :is(.cg-build, .lz-prog) > .robot-ref-title { text-box: trim-both cap alphabetic; }

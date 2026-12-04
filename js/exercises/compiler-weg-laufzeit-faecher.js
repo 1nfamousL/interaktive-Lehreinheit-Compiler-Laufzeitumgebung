@@ -561,10 +561,13 @@ export function render(host, config) {
     speedSel.appendChild(o);
   });
   speedSel.onchange = () => { speed = +speedSel.value; };
+  // hülle für den eigenen pfeil (css: .lz-speed-wrap::after), ein select kann kein ::after haben
+  const speedWrap = el('span', 'lz-speed-wrap');
+  speedWrap.appendChild(speedSel);
   const row = el('div', 'robot-actions');
   row.appendChild(stepBtn);
   row.appendChild(playBtn);
-  controls.appendChild(speedSel);
+  controls.appendChild(speedWrap);
   controls.appendChild(row);
 
   // ---- Anzeige eines Zustands ----

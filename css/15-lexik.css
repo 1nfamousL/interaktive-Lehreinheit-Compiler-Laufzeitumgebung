@@ -2,16 +2,16 @@
 /* Farben der Token-Arten: siehe --c-* und --hl-* in :root. */
 .lex-stage {
   display: flex;
-  gap: 22px;
+  gap: var(--gap-spalten);
   flex-wrap: wrap;
   align-items: flex-start;
 }
-.lex-main { flex: 1; min-width: 21.25rem; display: flex; flex-direction: column; gap: 14px; }
+.lex-main { flex: 1; min-width: 21.25rem; display: flex; flex-direction: column; gap: var(--sp-16); }
 .lex-code {
   background: var(--quelltext-bg);
   color: var(--quelltext-text);
   border-radius: var(--r-l);
-  padding: 26px 28px;
+  padding: var(--sp-24);
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   font-size: var(--fs-l);
   line-height: 2.05;
@@ -43,19 +43,19 @@
   background: var(--panel-2);
   border: 1px solid var(--border);
   border-radius: var(--r-l);
-  padding: 18px;
+  padding: var(--sp-16);
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: var(--sp-10);
 }
-.lex-sidebar h2 { font-size: var(--fs-m); color: var(--text-dim); margin: 2px 2px 6px; font-weight: 600; letter-spacing: .3px; }
-.lex-tools { display: flex; flex-direction: column; gap: 9px; }
+.lex-sidebar h2 { font-size: var(--fs-m); color: var(--text-dim); margin: var(--sp-2) var(--sp-2) var(--sp-6); font-weight: 600; letter-spacing: .3px; }
+.lex-tools { display: flex; flex-direction: column; gap: var(--sp-10); }
 .lex-tool {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--sp-12);
   width: 100%;
-  padding: 11px 13px;
+  padding: var(--sp-10) var(--sp-12);
   border-radius: var(--r-m);
   border: 1.5px solid transparent;
   background: var(--panel);
@@ -71,7 +71,7 @@
 .lex-swatch { width: 1.125rem; height: 1.125rem; border-radius: var(--r-s); flex: none; box-shadow: inset 0 0 0 1px var(--farbmuster-rand); }
 
 /* Ergebnis wie .robot-ue-result in der Übersetzungsübung */
-.lex-result { align-self: flex-start; max-width: 100%; border-radius: var(--r-l); padding: 14px 16px; font-size: var(--fs-l); line-height: 1.45; border: 1px solid var(--border); }
+.lex-result { align-self: flex-start; max-width: 100%; border-radius: var(--r-l); padding: var(--pad-meldung-y) var(--pad-meldung-x); font-size: var(--fs-l); line-height: 1.45; border: 1px solid var(--border); }
 .lex-result.lex-ok { border-color: var(--meldung-erfolg-rand); background: var(--meldung-erfolg); }
 .lex-result.lex-err { border-color: var(--meldung-hinweis-rand); background: var(--meldung-hinweis); }
 /* Fester Titel der Meldungen in Lexik und Codegenerierung ("Geschafft" grün, "Falsch" orange), wie .pb-kind in Syntax und Semantik */
@@ -82,7 +82,7 @@
    und lässt sich mit dem X schließen. Der Hintergrund muss deckend sein, weil die
    Tönung sonst auf dem hellen Quellcode liegt. */
 .lex-codebox { position: relative; }
-.lex-codebox > .lex-result { position: absolute; top: 12px; right: 12px; z-index: 2; max-width: min(28.75rem, 70%); box-shadow: 0 6px 20px color-mix(in srgb, var(--schatten) 35%, transparent); }
+.lex-codebox > .lex-result { position: absolute; top: var(--sp-12); right: var(--sp-12); z-index: 2; max-width: min(28.75rem, 70%); box-shadow: 0 6px 20px color-mix(in srgb, var(--schatten) 35%, transparent); }
 /* Knopf "Nächstes Zeichen" steht neben der Vorschau; die Beschriftung der Vorschau
    (Leerzeichen, Zeilenumbruch, Textende) steht darunter und behält ihre Höhe. */
 .lex-peek > .lex-btn-next { flex: 1; align-self: stretch; --btn-pad: 0 var(--sp-12); }
@@ -93,18 +93,19 @@
    (width: 0), bricht um und macht die Meldung beim Aufklappen nicht breiter. Zwischen Text und ×
    bleibt ein deutlicher Abstand. */
 .lex-codebox > .lex-result { min-width: min(22rem, 70%); }
-.lex-codebox > .lex-result > .lex-msg-text { padding-right: 40px; }
+/* Die Meldung hat selbst schon Innenabstand, der Text hält nur den Rest frei */
+.lex-codebox > .lex-result > .lex-msg-text { padding-right: calc(var(--platz-schliessen) - var(--pad-meldung-x)); }
 .lex-codebox > .lex-result > .lex-hinweis-text { padding-left: 0; width: 0; min-width: 100%; }
 /* × oben rechts in einer Meldung (Aussehen: .btn-close) */
 /* z-index: Der Meldungstext dahinter ist seit dem Symbol position: relative und läge sonst
    über dem Knopf (später im HTML), der dann kaum noch anklickbar wäre */
-.msg-x { position: absolute; z-index: 1; top: 8px; right: 8px; }
+.msg-x { position: absolute; z-index: 1; top: var(--schliessen-rand); right: var(--schliessen-rand); }
 
 /* Lexik-Übung (js/exercises/compiler-weg-lexik.js): Meldung mit
    Hinweis-Button, Buttons am Ende gesperrt. */
 .lex-ch.lex-leer { color: var(--lex-leer); }
 /* Vorschau auf das nächste Zeichen (Lookahead), über den Werkzeugen */
-.lex-peek { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+.lex-peek { display: flex; align-items: center; gap: var(--sp-12); margin-bottom: var(--sp-8); }
 .lex-peek-box {
   width: 3.5rem; height: 3.5rem; flex: none;
   display: flex; align-items: center; justify-content: center;
@@ -118,6 +119,6 @@
 .lex-tool:disabled, .lex-btn-next:disabled { opacity: .45; cursor: not-allowed; }
 .lex-tool:disabled:hover { background: var(--panel); }
 /* "Zeige Hinweis" (.btn--s): Abstand zur Meldung */
-.lex-btn-hinweis { margin-top: 10px; }
-.lex-hinweis-text { margin-top: 10px; font-size: var(--fs-l); line-height: 1.45; color: var(--text-dim); }
+.lex-btn-hinweis { margin-top: var(--sp-10); }
+.lex-hinweis-text { margin-top: var(--sp-10); font-size: var(--fs-l); line-height: 1.45; color: var(--text-dim); }
 
