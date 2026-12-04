@@ -446,7 +446,7 @@ function openSettingsModal() {
       <span class="einst-label">Daten</span>
       <button type="button" class="btn btn--l btn--fill einst-reset">Zurücksetzen</button>
     </div>
-    <div class="rueckfrage" hidden></div>`,
+    <div class="rueckfrage meldung meldung--hinweis" hidden></div>`,
   ];
   openModal('Einstellungen', `<div class="einst-raster">${zeilen.join('<hr class="einst-trenner">')}</div>`, 'fit');
   vorhanden.forEach((e) => segmentVerbinden(`#appModal .theme-seg[data-einstellung="${e.id}"] button`, window[e.id]));

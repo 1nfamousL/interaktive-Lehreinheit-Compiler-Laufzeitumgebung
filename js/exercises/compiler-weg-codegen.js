@@ -174,7 +174,7 @@ export function render(container, config) {
   actions.appendChild(checkBtn);
   memSide.appendChild(actions);
 
-  const resultEl = el('div', 'robot-ue-result');
+  const resultEl = el('div', 'robot-ue-result meldung');
   resultEl.hidden = true;
   memSide.appendChild(resultEl);
   stageEl.appendChild(memSide);
@@ -393,11 +393,11 @@ export function render(container, config) {
   // ---- Überprüfen ----
   // titel: fester titel ("geschafft" grün, "falsch" orange), in einer eigenen zeile über dem satz
   function showResult(msg, kind, titel) {
-    resultEl.className = 'robot-ue-result ' + kind;
+    resultEl.className = 'robot-ue-result meldung ' + kind;
     resultEl.textContent = '';
     if (titel) {
       const t = document.createElement('span');
-      t.className = 'meldung-titel' + (kind === 'robot-ue-hinweis' ? ' meldung-titel--hinweis' : '');
+      t.className = 'meldung-titel';
       t.textContent = titel;
       resultEl.append(t);
     }
@@ -415,7 +415,7 @@ export function render(container, config) {
     clearResult();
     const offen = rows.filter((r) => !r).length;
     if (offen > 0) {
-      showResult('Noch ' + (offen === 1 ? '1 Baustein liegt' : offen + ' Bausteine liegen') + ' in der Ablage. Jeder Baustein wird gebraucht.', 'robot-ue-hinweis', 'Falsch');
+      showResult('Noch ' + (offen === 1 ? '1 Baustein liegt' : offen + ' Bausteine liegen') + ' in der Ablage. Jeder Baustein wird gebraucht.', 'meldung--hinweis', 'Falsch');
       return;
     }
     // vollständigkeit: alle zahlenfelder müssen ausgefüllt sein
@@ -425,13 +425,13 @@ export function render(container, config) {
     });
     if (leer.length) {
       leer.forEach((ri) => blockEls[ri].classList.add('cg-err'));
-      showResult('Noch nicht vollständig: In Zeile ' + leer.map((ri) => zeilenNr(ri + 1)).join(', ') + ' fehlt eine Zahl (umrandet).', 'robot-ue-hinweis', 'Falsch');
+      showResult('Noch nicht vollständig: In Zeile ' + leer.map((ri) => zeilenNr(ri + 1)).join(', ') + ' fehlt eine Zahl (umrandet).', 'meldung--hinweis', 'Falsch');
       return;
     }
     const r = pruefe(JSON.parse(JSON.stringify(rows)), bausteine, config.muster, config.start, zeilenNr, config.hindernisse);
     if (!r.ok) {
       (r.zeilen || []).forEach((ri) => { if (blockEls[ri]) blockEls[ri].classList.add('cg-err'); });
-      showResult(r.meldung, 'robot-ue-hinweis', 'Falsch');
+      showResult(r.meldung, 'meldung--hinweis', 'Falsch');
       // nur ein vollständiges, aber falsches programm zählt als fehler (nicht "noch nicht alles gesetzt")
       config.beiFalsch?.();
       return;
@@ -439,7 +439,7 @@ export function render(container, config) {
     fertig = true;
     config.beiRichtig?.();
     renderAll();
-    showResult('Richtig übersetzt. Dein Programm macht dasselbe wie der Quellcode.', 'robot-ue-ok', 'Geschafft');
+    showResult('Richtig übersetzt. Dein Programm macht dasselbe wie der Quellcode.', 'meldung--erfolg', 'Geschafft');
     if (config.beiEnde) config.beiEnde('ok', JSON.parse(JSON.stringify(rows)));
   }
 

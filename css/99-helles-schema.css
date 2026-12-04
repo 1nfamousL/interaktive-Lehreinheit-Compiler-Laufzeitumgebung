@@ -23,7 +23,7 @@
   box-shadow: none;
 }
 :root[data-theme="light"] .lesson-card.done:hover {
-  box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--schatten) 70%, transparent);
+  box-shadow: var(--schatten-heben);
 }
 /* Angefangen auf Hell: Rand in voller Farbe statt 40 % (Breite und Abstand wie auf Dunkel) */
 :root[data-theme="light"] .lesson-card.angefangen,

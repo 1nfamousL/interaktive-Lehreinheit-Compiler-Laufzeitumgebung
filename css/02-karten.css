@@ -1,0 +1,8 @@
+/* ---- karten: gemeinsamer rahmen ---- */
+/* Fenster in Übungen und Folien. Breite, Layout und abweichender Innenabstand stehen beim Ort. */
+.robot-card, .robot-build, .dd-tray, .lex-sidebar, .pb-card, .pb-canvas {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-l);
+  padding: var(--pad-l);
+}

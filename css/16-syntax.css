@@ -17,7 +17,7 @@
 .pb-label { font-size: var(--fs-xs); font-weight: 600; color: var(--text-dim); }
 
 .pb-sidebar { width: 21.25rem; flex: none; display: flex; flex-direction: column; gap: var(--sp-16); }
-.pb-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: var(--r-l); }
+.pb-card { padding: 0; }
 .pb-cell { display: flex; flex-direction: column; gap: var(--sp-10); padding: var(--sp-16) var(--sp-20); min-width: 0; }
 .pb-cell + .pb-cell { border-top: 1px solid var(--border); }
 
@@ -27,7 +27,7 @@
 
 .pb-tok {
   position: relative;
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  font-family: var(--mono);
   font-size: var(--fs-xl);
   font-weight: 600;
   min-width: 3em;
@@ -49,7 +49,7 @@ button.pb-tok { cursor: pointer; transition: box-shadow .12s; }
 .pb-cat-operator, .pb-term.pb-cat-operator { border-color: var(--c-operator);   background: color-mix(in srgb, var(--c-operator) 12%, var(--panel)); }
 /* Aktuelles Token: bewusst ohne eigenen Ring. In der Seitenleiste steht nur ein Token, es trägt nur
    die Farbe seiner Kategorie. Blau umrandet ist es erst, wenn es per Antippen ausgewählt ist (.sel). */
-.pb-tok.bad { border-color: var(--fehler-baum); background: color-mix(in srgb, var(--fehler-baum) 14%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--fehler-baum) 30%, transparent); }
+.pb-tok.bad { border-color: var(--fehler-baum); background: color-mix(in srgb, var(--fehler-baum) 14%, transparent); box-shadow: 0 0 0 var(--ring) color-mix(in srgb, var(--fehler-baum) 30%, transparent); }
 .pb-tok-end { color: var(--text-dim); font-size: var(--fs-l); font-style: italic; font-family: inherit; font-weight: 500; }
 span.pb-tok-end { padding: var(--sp-10) 0; }
 
@@ -71,14 +71,14 @@ span.pb-tok-end { padding: var(--sp-10) 0; }
   letter-spacing: .04em;
   color: var(--text);
   padding: var(--sp-10) var(--sp-20);
-  border-radius: 999px;
+  border-radius: var(--r-rund);
   border: 1px solid var(--border);
   background: var(--panel);
   transition: border-color .12s;
 }
 .pb-chip:hover:not(:disabled) { border-color: var(--accent-text); }
 .pb-chip:disabled { opacity: .4; }
-.pb-chip.sel, .pb-tok.sel { border-color: var(--accent-text); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 40%, transparent); }
+.pb-chip.sel, .pb-tok.sel { border-color: var(--accent-text); box-shadow: 0 0 0 var(--ring) color-mix(in srgb, var(--accent) 40%, transparent); }
 
 /* Kopie am Zeiger: hängt an document.body, deshalb nicht unter .pb-stage */
 .pb-ghost {
@@ -88,7 +88,7 @@ span.pb-tok-end { padding: var(--sp-10) 0; }
   transform: translate(-50%, -50%);
   opacity: .94;
   border-color: var(--accent-text);
-  box-shadow: 0 14px 34px -10px color-mix(in srgb, var(--schatten) 65%, transparent);
+  box-shadow: var(--schatten-ziehen);
   margin: 0;
 }
 .pb-stage.pb-dragging, .pb-stage.pb-dragging * { cursor: grabbing !important; }
@@ -120,24 +120,18 @@ span.pb-tok-end { padding: var(--sp-10) 0; }
 /* Hover wie bei den Fehlerknöpfen der Semantik (.sem-fehlerknopf) */
 .pb-errzone-cw:hover:not(.off):not(.hot) { background: color-mix(in srgb, var(--fehler-knopf) 12%, transparent); }
 
-.pb-canvas { background: var(--panel-2); border: 1px solid var(--border); border-radius: var(--r-l); padding: var(--sp-16) var(--sp-20) var(--sp-20); display: flex; flex-direction: column; gap: var(--sp-12); min-width: 0; }
+.pb-canvas { padding: var(--sp-16) var(--sp-20) var(--sp-20); display: flex; flex-direction: column; gap: var(--sp-12); min-width: 0; }
 /* "Syntaxregeln"/"Semantikregeln" über die volle Breite der Seitenleiste */
 .pb-btn-regeln { width: 100%; --btn-bg: var(--panel); --btn-pad: var(--sp-12); }
 
-/* Meldung unter dem Baum: der Platz bleibt immer reserviert, damit nichts
-   springt. Ohne Meldung ist die Fläche unsichtbar. Farben wie .lex-result. */
-.pb-msg { min-height: 4rem; padding: var(--sp-10) var(--sp-16); border-radius: var(--r-l); border: 1px solid transparent; display: flex; flex-direction: column; justify-content: center; gap: var(--sp-2); font-size: var(--fs-l); line-height: 1.45; }
-.pb-kind { font-size: var(--fs-l); font-weight: 500; }
-.pb-msg.pb-err { border-color: var(--meldung-hinweis-rand); background: var(--meldung-hinweis); }
-.pb-msg.pb-err .pb-kind { color: var(--meldung-hinweis-titel); }
-.pb-msg.pb-ok { border-color: var(--meldung-erfolg-rand); background: var(--meldung-erfolg); }
-.pb-msg.pb-ok .pb-kind { color: var(--meldung-erfolg-titel); }
+/* Meldung in Syntax und Semantik (Aussehen: .meldung, Titel .pb-kind ist ein .meldung-titel) */
+.pb-msg { display: flex; flex-direction: column; justify-content: center; gap: var(--sp-2); }
 
 /* Compiler-Weg (compiler-weg-syntax.js): Meldung liegt oben rechts im Baumfenster und
    lässt sich mit dem X schließen. Deckender Hintergrund, weil der Baum darunter liegt. */
 .pb-canvas { position: relative; }
-.pb-canvas > .pb-msg { position: absolute; top: var(--sp-12); right: var(--sp-12); z-index: 5; min-height: 0; min-width: min(22rem, 90%); max-width: min(28.75rem, 90%); padding-right: var(--platz-schliessen); box-shadow: 0 6px 20px color-mix(in srgb, var(--schatten) 35%, transparent); }
-.pb-canvas > .pb-msg:not(.pb-err):not(.pb-ok) { display: none; }
+.pb-canvas > .pb-msg { position: absolute; top: var(--sp-12); right: var(--sp-12); z-index: 5; min-width: min(22rem, 90%); max-width: min(28.75rem, 90%); padding-right: var(--platz-schliessen); box-shadow: var(--schatten-meldung); }
+.pb-canvas > .pb-msg:not(.meldung--erfolg):not(.meldung--hinweis) { display: none; }
 /* Hinweis zur Meldung wie in der Lexik (Knopf "Zeige Hinweis", dann Text) */
 .pb-msg > .lex-btn-hinweis { grid-column: 1 / -1; grid-row: 3; justify-self: start; }
 /* Der Hinweis ist die dritte Zeile (nach Titel und Satz) über alle Spalten (auch unter Symbol und ×), bricht um und macht
@@ -179,10 +173,10 @@ span.pb-tok-end { padding: var(--sp-10) 0; }
    dort gelten die Regeln nur im Container der Übung): Innenabstand --pad-l, Überschrift mit --abstand-titel über den Zeilen,
    Zeilen mit --gap-m Abstand, Zeilennummer in Monospace mit --gap-l Abstand zum Baustein, Baustein mit --gap-m Innenabstand.
    --abstand-titel und --gap-m sind gleich groß, deshalb trägt der Abstand der Spalte (gap) auch die Überschrift. */
-:is(.codegen-abbildung, .lader-abbildung) .lz-prog { display: flex; flex-direction: column; gap: var(--gap-m); padding: var(--pad-l); }
+:is(.codegen-abbildung, .lader-abbildung) .lz-prog { display: flex; flex-direction: column; gap: var(--gap-m); }
 :is(.codegen-abbildung, .lader-abbildung) .lz-prog > .robot-ref-title { margin: 0; text-box: trim-both cap alphabetic; }
 :is(.codegen-abbildung, .lader-abbildung) .lz-row { gap: var(--gap-l); padding: 0; }
-:is(.codegen-abbildung, .lader-abbildung) .robot-lineno { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-align: left; }
+:is(.codegen-abbildung, .lader-abbildung) .robot-lineno { font-family: var(--mono); text-align: left; }
 :is(.codegen-abbildung, .lader-abbildung) .robot-mblock-placed { padding: var(--gap-m); }
 /* Überschrift des Datenspeichers wie in der Übung (.cw-app .cg-sub): --abstand-titel nach unten, ohne Rand an den Seiten */
 .lader-abbildung .lader-daten .cg-sub { margin: 0 0 var(--abstand-titel); }
@@ -197,12 +191,12 @@ span.pb-tok-end { padding: var(--sp-10) 0; }
 .pb-kids { display: flex; align-items: flex-start; gap: var(--sp-16); }
 .pb-kids.top { gap: var(--sp-32); }
 .pb-box { text-align: center; color: var(--text); }
-.pb-nt { padding: var(--sp-8) var(--sp-20); border-radius: 999px; border: 1px solid var(--border); background: var(--panel); font-weight: 600; font-size: var(--fs-m); text-transform: uppercase; letter-spacing: .04em; }
+.pb-nt { padding: var(--sp-8) var(--sp-20); border-radius: var(--r-rund); border: 1px solid var(--border); background: var(--panel); font-weight: 600; font-size: var(--fs-m); text-transform: uppercase; letter-spacing: .04em; }
 .pb-nt.open { border-color: var(--accent-text); }
 .pb-nt.ok { border-color: var(--ok); color: var(--ok); }
 .pb-nt.err { border-color: var(--fehler-baum); color: var(--fehler-baum); }
 .pb-term {
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  font-family: var(--mono);
   font-size: var(--fs-l);
   font-weight: 600;
   min-width: 4.75rem;

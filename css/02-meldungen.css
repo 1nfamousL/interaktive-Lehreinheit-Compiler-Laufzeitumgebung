@@ -1,0 +1,27 @@
+/* ---- meldungen: ein grundbaustein, zustände ---- */
+/* class="meldung" plus Zustand (meldung--erfolg/-hinweis/-fehler). Ohne Zustand neutral: Rückfrage vor einem
+   Phasenwechsel, Leiste in Kapitel 6. Lage, Breite, Schatten und Platz für das × gehören dem Ort (.lex-result,
+   .pb-msg, .robot-ue-result, .cw-leiste, .cw-wechsel, .rueckfrage), das Symbol vor dem Text steht in 31-symbole.css. */
+
+.meldung {
+  padding: var(--pad-meldung-y) var(--pad-meldung-x);
+  border: 1px solid var(--border);
+  border-radius: var(--r-l);
+  background: var(--panel);
+  font-size: var(--fs-l);
+  line-height: 1.45;
+}
+
+/* Zustände */
+.meldung--erfolg { border-color: var(--meldung-erfolg-rand); background: var(--meldung-erfolg); }
+/* orange: Hinweis nach einem falschen Zug, Warnung vor dem Löschen */
+.meldung--hinweis { border-color: var(--meldung-hinweis-rand); background: var(--meldung-hinweis); }
+/* rot: Laufzeit- und Ladefehler */
+.meldung--fehler {
+  border-color: color-mix(in srgb, var(--fehler-stark) 60%, transparent);
+  background: color-mix(in srgb, var(--fehler-stark) 12%, transparent);
+}
+
+/* Fester Titel in der ersten Zeile ("Geschafft" grün, "Falsch" orange) */
+.meldung-titel { display: block; font-weight: 500; color: var(--meldung-erfolg-titel); }
+.meldung--hinweis .meldung-titel { color: var(--meldung-hinweis-titel); }

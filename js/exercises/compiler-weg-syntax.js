@@ -58,8 +58,8 @@ export function render(container, config) {
       <div class="pb-main">
         <section class="pb-canvas" aria-label="Syntaxbaum">
           <div class="pb-tree-scroll"><div class="pb-tree"></div></div>
-          <div class="pb-msg" aria-live="polite">
-            <span class="pb-kind"></span><span class="pb-text"></span>
+          <div class="pb-msg meldung" aria-live="polite">
+            <span class="pb-kind meldung-titel"></span><span class="pb-text"></span>
             <button class="btn btn--s lex-btn-hinweis" type="button" hidden>Zeige Hinweis</button>
             <div class="lex-hinweis-text" hidden></div>
             <button class="btn-close msg-x" type="button" aria-label="Meldung schließen">×</button>
@@ -400,7 +400,7 @@ export function render(container, config) {
   // meldung oben rechts im baumfenster, "info" bleibt leer und unsichtbar
   function zeichneMeldung() {
     const showMsg = lastMsg.kind !== 'info';
-    msgEl.className = 'pb-msg' + (showMsg ? ' pb-' + lastMsg.kind : '');
+    msgEl.className = 'pb-msg meldung' + (!showMsg ? '' : lastMsg.kind === 'ok' ? ' meldung--erfolg' : ' meldung--hinweis');
     // fester titel über dem individuellen satz: "geschafft" (grün) oder "falsch" (orange, falscher zug)
     msgEl.querySelector('.pb-kind').textContent = !showMsg ? '' : (lastMsg.kind === 'ok' ? 'Geschafft' : 'Falsch');
     msgEl.querySelector('.pb-text').textContent = showMsg ? lastMsg.text : '';

@@ -80,7 +80,7 @@ export function render(container, config) {
       <div class="lex-main">
         <div class="lex-codebox">
           <div class="lex-code"></div>
-          <div class="lex-result" hidden>
+          <div class="lex-result meldung" hidden>
             <button class="btn-close msg-x" type="button" aria-label="Meldung schließen">×</button>
             <div class="lex-msg-text"></div>
             <button class="btn btn--s lex-btn-hinweis" hidden>Zeige Hinweis</button>
@@ -332,12 +332,12 @@ export function render(container, config) {
   function zeichneMeldung() {
     resultEl.hidden = !msg;
     if (!msg) return;
-    resultEl.className = 'lex-result' + (msg.kind === 'ok' ? ' lex-ok' : ' lex-err');
+    resultEl.className = 'lex-result meldung ' + (msg.kind === 'ok' ? 'meldung--erfolg' : 'meldung--hinweis');
     // fester titel ("geschafft" grün, "falsch" orange) in einer eigenen zeile über dem satz
     msgEl.textContent = '';
     if (msg.titel) {
       const titel = document.createElement('span');
-      titel.className = 'meldung-titel' + (msg.kind === 'ok' ? '' : ' meldung-titel--hinweis');
+      titel.className = 'meldung-titel';
       titel.textContent = msg.titel;
       msgEl.append(titel);
     }

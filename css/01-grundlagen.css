@@ -151,7 +151,10 @@
   --badge-machen: #6c9ee0;    
   --badge-sachen: #7fe0c0;
  
-  --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  /* Code: ohne Cascadia Code, weil die Schrift Zeichenfolgen wie != oder -> zu einem Zeichen verbindet */
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  /* Titelzeilen und Pfad im Hauptmenü */
+  --mono-menue: "Cascadia Code", var(--mono);
   
   --fs-xs: 0.75rem;     
   --fs-s: 0.875rem;    
@@ -193,6 +196,17 @@
   --r-m: 10px;  
   --r-l: 14px;   
   --r-xl: 20px;
+  --r-rund: 999px;
+
+  /* Markierungsring um ein Element (box-shadow: 0 0 0 var(--ring) Farbe) */
+  --ring: 3px;
+
+  /* Schatten: Lektionskarte beim Darüberfahren, schwebende Meldung, schwebendes Fenster (Notizen, Rückfrage),
+     gezogenes Element */
+  --schatten-heben: 0 6px 18px -8px color-mix(in srgb, var(--schatten) 70%, transparent);
+  --schatten-meldung: 0 6px 20px color-mix(in srgb, var(--schatten) 35%, transparent);
+  --schatten-fenster: 0 8px 24px color-mix(in srgb, var(--schatten) 45%, transparent);
+  --schatten-ziehen: 0 14px 34px -10px color-mix(in srgb, var(--schatten) 65%, transparent);
 }
 
 /* ---- helles schema ---- */

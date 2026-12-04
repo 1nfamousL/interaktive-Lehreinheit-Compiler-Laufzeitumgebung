@@ -138,7 +138,7 @@ export function render(container, config) {
       </aside>
     </div>
     <div class="cw-leiste-anker cw-leiste-anker--links">
-      <div class="cw-leiste dd-leiste" hidden>
+      <div class="cw-leiste dd-leiste meldung" hidden>
         <div class="cw-leiste-text"></div>
         <button class="btn btn--s lex-btn-hinweis" type="button" hidden>Zeige Hinweis</button>
         <div class="lex-hinweis-text" hidden></div>
@@ -160,12 +160,12 @@ export function render(container, config) {
   function setzeMeldung(art, titel, text, hinweis = null) {
     if (!art) { leiste.hidden = true; return; }
     leiste.hidden = false;
-    leiste.className = 'cw-leiste dd-leiste ' + (art === 'ok' ? 'cw-ok' : 'cw-hinweis');
+    leiste.className = 'cw-leiste dd-leiste meldung ' + (art === 'ok' ? 'meldung--erfolg' : 'meldung--hinweis');
     leisteText.textContent = '';
     // fester titel in der ersten zeile neben dem symbol ("falsch" orange, "richtig" und "vorgemacht" grün)
     // der individuelle satz darunter ganz links
     const t = document.createElement('span');
-    t.className = 'meldung-titel' + (art === 'ok' ? '' : ' meldung-titel--hinweis');
+    t.className = 'meldung-titel';
     t.textContent = titel;
     leisteText.append(t, text);
     hinweisBtn.hidden = !hinweis;

@@ -117,7 +117,7 @@
 .mini-pz-ziel.falsch { border-color: var(--meldung-hinweis-rand); }
 .mini-pz-chip { display: inline-block; padding: var(--sp-2) var(--sp-8); border: 1px solid var(--border); border-left: 3px solid var(--pz-farbe); background: var(--panel); color: var(--text); font-size: var(--fs-s); font-weight: 500; }
 /* Hilfe zur Mindmap: Begriff und Begriff mit "neu"-Punkt */
-.mini-begriff { position: relative; display: inline-block; padding: var(--sp-4) var(--sp-12); border: 1px solid var(--mindmap-zweig-rand); border-radius: 999px; background: var(--mindmap-zweig); font-size: var(--fs-s); font-weight: 500; color: var(--mindmap-text); white-space: nowrap; }
+.mini-begriff { position: relative; display: inline-block; padding: var(--sp-4) var(--sp-12); border: 1px solid var(--mindmap-zweig-rand); border-radius: var(--r-rund); background: var(--mindmap-zweig); font-size: var(--fs-s); font-weight: 500; color: var(--mindmap-text); white-space: nowrap; }
 .mini-begriff.neu::after { content: ""; position: absolute; top: -2px; right: -2px; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--mindmap-neu); }.mini-karten { display: flex; gap: var(--sp-8); }
 /* Hilfe zur Lektion: Folienpunkte mit Verbindungslinie, verkleinert wie .slide-dot/.slide-connector */
 .mini-punkte { display: flex; align-items: center; gap: var(--sp-4); }
@@ -150,7 +150,7 @@
   display: grid; place-items: center; width: 2rem; height: 2rem; flex: none; box-sizing: border-box;
   background: var(--papier); color: var(--papier-text);
   border: 2px dashed var(--text-dim); border-radius: var(--r-s);
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  font-family: var(--mono);
   font-size: var(--fs-l); font-weight: 600;
 }
 .mini-peek-box.mini-peek-leer { color: var(--lex-leer); }
@@ -160,11 +160,11 @@
 .mini-token {
   padding: var(--sp-4) var(--sp-8); border-radius: var(--r-s);
   border: 1.5px solid var(--tk, var(--border)); background: color-mix(in srgb, var(--tk, var(--panel)) 12%, var(--panel));
-  color: var(--text); font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  color: var(--text); font-family: var(--mono);
   font-size: var(--fs-s); font-weight: 600; white-space: nowrap;
 }
 /* Nichtterminal wie .pb-chip: Pille, Großbuchstaben, etwas weniger Innenabstand */
-.mini-chip { padding: var(--sp-4) var(--sp-12); border-radius: 999px; border: 1px solid var(--border); background: var(--panel); color: var(--text); font-size: var(--fs-xs); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.mini-chip { padding: var(--sp-4) var(--sp-12); border-radius: var(--r-rund); border: 1px solid var(--border); background: var(--panel); color: var(--text); font-size: var(--fs-xs); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
 /* Nichtterminal im Lektionstext (Kapitel 2, Folie "Die Grammatik"): dieselbe Kapsel, im Satz
    mit Abstand nach oben und unten */
 .mini-chip--text { display: inline-block; margin-block: var(--sp-4); }
@@ -191,25 +191,25 @@
 .mini-curbox {
   padding: var(--sp-4) var(--sp-12); border-radius: var(--r-s);
   border: 1.5px solid var(--accent-text); background: var(--panel); color: var(--text);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  box-shadow: 0 0 0 var(--ring) color-mix(in srgb, var(--accent) 35%, transparent);
+  font-family: var(--mono);
   font-size: var(--fs-s); font-weight: 600; white-space: nowrap;
 }
 .mini-zeile {
   display: inline-flex; justify-content: space-between; gap: var(--sp-12); min-width: 6.875rem; padding: var(--sp-4) var(--sp-8); border-radius: var(--r-s);
   border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--border)); background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--text);
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size: var(--fs-s);
+  font-family: var(--mono); font-size: var(--fs-s);
 }
 .mini-zeile span:last-child { color: var(--c-literal-text); }
 /* Hilfe zur Codegenerierung: Nachbildungen von Quellcode (.cg-source), Baustein (.cg-block), seinen
    Feldern (.cg-field), dem Entfernen-Knopf und den Speicherzellen (.cg-mem-cell) */
 .mini-papier {
   padding: var(--sp-6) var(--sp-10); border-radius: var(--r-s); background: var(--papier); color: var(--papier-text);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--fs-s); line-height: 1.5; white-space: nowrap;
+  font-family: var(--mono); font-size: var(--fs-s); line-height: 1.5; white-space: nowrap;
 }
 .mini-baustein {
   display: inline-flex; align-items: center; gap: var(--sp-8); padding: var(--sp-4) var(--sp-10); border-radius: var(--r-s);
-  color: var(--text-auf-farbe); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--text-auf-farbe); font-family: var(--mono);
   font-size: var(--fs-s); font-weight: 700; white-space: nowrap;
 }
 .mini-baustein--mov { background: var(--befehl-mov); }
@@ -221,7 +221,7 @@
 .mini-zellen { display: inline-flex; gap: var(--sp-6); }
 .mini-zelle {
   min-width: 2.75rem; padding: var(--sp-4) var(--sp-8); border: 1px solid var(--feld-rand); border-radius: var(--r-s); background: var(--fach); text-align: center;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--fs-s); color: var(--text-dim);
+  font-family: var(--mono); font-size: var(--fs-s); color: var(--text-dim);
 }
 .mini-zelle--name { font-weight: 700; }
 .mini-zelle-wert { color: var(--text); font-weight: 700; }
@@ -231,13 +231,13 @@
 .mini-kv-key { font-size: var(--fs-xs); color: var(--text-dim); }
 .mini-kv-val {
   padding: var(--sp-4) var(--sp-10); border-radius: var(--r-s); border: 1px solid var(--feld-rand); background: var(--feld); color: var(--text);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--fs-s); font-weight: 700; white-space: nowrap;
+  font-family: var(--mono); font-size: var(--fs-s); font-weight: 700; white-space: nowrap;
 }
-.mini-phase { padding: var(--sp-2) var(--sp-12); border-radius: 999px; border: 1px solid var(--border); color: var(--text-dim); font-size: var(--fs-xs); font-weight: 700; }
+.mini-phase { padding: var(--sp-2) var(--sp-12); border-radius: var(--r-rund); border: 1px solid var(--border); color: var(--text-dim); font-size: var(--fs-xs); font-weight: 700; }
 .mini-fehlerknopf { padding: var(--sp-4) var(--sp-10); border-radius: var(--r-s); border: 1px dashed var(--fehler-knopf); color: var(--fehler-knopf); font-size: var(--fs-s); font-weight: 600; white-space: nowrap; }
 .mini-knopf .chevron { width: 0.875rem; height: 0.875rem; }
 .mini-knopf:has(.chevron) { gap: var(--sp-4); }
 /* Rand und Leuchten für angefangen/abgeschlossen kommen aus denselben Regeln wie .lesson-card */
 .mini-karte { display: block; width: 2.125rem; height: 1.5rem; border: 2px solid var(--border); border-radius: var(--r-s); background: var(--panel); }
-.mini-balken { display: block; width: 6.25rem; height: 0.375rem; border-radius: 999px; background: var(--fortschritt-spur); overflow: hidden; }
-.mini-balken > span { display: block; width: 40%; height: 100%; border-radius: 999px; background: var(--fortschritt); }
+.mini-balken { display: block; width: 6.25rem; height: 0.375rem; border-radius: var(--r-rund); background: var(--fortschritt-spur); overflow: hidden; }
+.mini-balken > span { display: block; width: 40%; height: 100%; border-radius: var(--r-rund); background: var(--fortschritt); }

@@ -106,7 +106,7 @@ export function render(container, config) {
     </div>
     <div class="pz-weg"></div>
     <div class="cw-leiste-anker">
-      <div class="cw-leiste pz-leiste" hidden>
+      <div class="cw-leiste pz-leiste meldung" hidden>
         <div class="cw-leiste-text"></div>
         <button class="btn btn--s lex-btn-hinweis" type="button" hidden>Zeige Hinweis</button>
         <div class="lex-hinweis-text" hidden></div>
@@ -211,11 +211,11 @@ export function render(container, config) {
   function setzeMeldung(art, titel, text, hinweis = null) {
     if (!art) { leiste.hidden = true; return; }
     leiste.hidden = false;
-    leiste.className = 'cw-leiste pz-leiste ' + (art === 'ok' ? 'cw-ok' : 'cw-hinweis');
+    leiste.className = 'cw-leiste pz-leiste meldung ' + (art === 'ok' ? 'meldung--erfolg' : 'meldung--hinweis');
     leisteText.textContent = '';
     // fester titel in der ersten zeile neben dem symbol ("falsch" orange, "richtig" und "vorgemacht" grün)
     // der individuelle satz darunter ganz links
-    leisteText.append(el('span', 'meldung-titel' + (art === 'ok' ? '' : ' meldung-titel--hinweis'), titel), text);
+    leisteText.append(el('span', 'meldung-titel', titel), text);
     hinweisBtn.hidden = !hinweis;
     hinweisEl.hidden = true;
     hinweisEl.replaceChildren(el('strong', null, 'Hinweis:'), ' ' + (hinweis ?? ''));

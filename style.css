@@ -4,6 +4,8 @@
 
 /* ---- bausteine ---- */
 @import "css/02-buttons.css";               /* buttons */
+@import "css/02-meldungen.css";             /* meldungen */
+@import "css/02-karten.css";                /* karten */
 
 /* ---- screens ---- */
 @import "css/03-menue.css";                 /* hauptmenü */

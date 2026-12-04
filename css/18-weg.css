@@ -13,7 +13,7 @@
   border: 2px solid transparent;
   border-radius: var(--r-l);
   padding: var(--sp-20) var(--sp-24);
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  font-family: var(--mono);
   font-size: var(--fs-l);
   line-height: 1.7;
 }
@@ -43,10 +43,7 @@
 /* Mindestbreite, damit auch eine kurze Meldung wie "Das passt hier nicht." nicht schmal wirkt (die Meldungen in
    Lexik, Syntax und Semantik haben 22rem, .lex-result und .pb-msg) */
 .cw-leiste.dd-leiste { min-width: min(20rem, 100%); }
-.cw-leiste { position: absolute; right: 0; bottom: 0; box-shadow: 0 -4px 20px color-mix(in srgb, var(--schatten) 35%, transparent); width: max-content; max-width: min(56.25rem, 100%); display: flex; align-items: center; justify-content: space-between; gap: var(--sp-16); flex-wrap: wrap; padding: var(--pad-meldung-y) var(--pad-meldung-x); border-radius: var(--r-l); border: 1px solid var(--border); background: var(--panel); font-size: var(--fs-l); line-height: 1.45; }
-.cw-leiste.cw-ok { border-color: var(--meldung-erfolg-rand); background: var(--meldung-erfolg); }
-/* Orange: ein Hinweis nach einem falschen Zug (Phasen-Zuordnung, Lektion 6.1) */
-.cw-leiste.cw-hinweis { border-color: var(--meldung-hinweis-rand); background: var(--meldung-hinweis); }
+.cw-leiste { position: absolute; right: 0; bottom: 0; box-shadow: 0 -4px 20px color-mix(in srgb, var(--schatten) 35%, transparent); width: max-content; max-width: min(56.25rem, 100%); display: flex; align-items: center; justify-content: space-between; gap: var(--sp-16); flex-wrap: wrap; }
 /* Neutral: die Leiste von Kapitel 6 (Ergebnis der Phase, wie es weitergeht). Keine Farbe und kein Symbol, die
    gehören den Meldungen der Phase. Der Text braucht deshalb auch keinen Einzug für das Symbol. */
 .cw-leiste--neutral .cw-leiste-text { padding-left: 0; }
@@ -91,10 +88,8 @@
      bricht auf genau diese Breite um */
   position: absolute; z-index: 30; width: min-content; max-width: 100%;
   display: flex; flex-direction: column; gap: var(--sp-12);
-  padding: var(--pad-meldung-y) var(--pad-meldung-x); border-radius: var(--r-l);
-  /* Neutral wie ein Pop-up, keine Hinweisfarbe: Die Rückfrage ist keine Rückmeldung */
-  border: 1px solid var(--border); background: var(--panel);
-  box-shadow: 0 8px 24px color-mix(in srgb, var(--schatten) 45%, transparent);
+  /* .meldung ohne Zustand, neutral wie ein Pop-up: Die Rückfrage ist keine Rückmeldung */
+  box-shadow: var(--schatten-fenster);
 }
 .cw-wechsel[hidden] { display: none; }
 /* Dieselbe Rückfrage im Einstellungs-Pop-up ("Daten zurücksetzen", rueckfrageVerbinden()
@@ -104,15 +99,11 @@
   /* Zählt für die Breite des Pop-ups nicht mit, füllt nur die Breite der Zeilen darüber */
   width: 0; min-width: 100%; box-sizing: border-box;
   display: flex; flex-direction: column; gap: var(--sp-12);
-  padding: var(--pad-meldung-y) var(--pad-meldung-x); border-radius: var(--r-l);
-  /* Wie eine Hinweis-Meldung: gelb getönt, Warndreieck vor dem Text (siehe „Symbole in
-     Rückmeldungen“), weil hier etwas gelöscht wird */
-  border: 1px solid var(--meldung-hinweis-rand); background: var(--meldung-hinweis);
+  /* .meldung--hinweis: gelb getönt, Warndreieck vor dem Text (31-symbole.css), weil hier etwas gelöscht wird */
 }
 .rueckfrage[hidden] { display: none; }
 /* Beide Knöpfe gleich breit über die ganze Breite der Rückfrage */
 .rueckfrage .cw-wechsel-knoepfe { display: grid; grid-template-columns: 1fr 1fr; }
-.cw-wechsel-text { font-size: var(--fs-l); line-height: 1.4; }
 .cw-wechsel-knoepfe { display: flex; gap: var(--sp-10); white-space: nowrap; }
 .cw-wechsel-knoepfe button { flex: none; --btn-pad: var(--sp-8) var(--sp-16); }
 

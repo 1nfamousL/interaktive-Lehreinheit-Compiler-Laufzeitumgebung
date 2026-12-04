@@ -91,7 +91,7 @@
   backdrop-filter: blur(10px);
   border: 1px solid var(--border);
   border-radius: var(--r-l);
-  box-shadow: 0 8px 24px color-mix(in srgb, var(--schatten) 45%, transparent);
+  box-shadow: var(--schatten-fenster);
   padding: var(--pad-l);
   display: flex;
   flex-direction: column;
@@ -124,15 +124,15 @@
 .slide-copy p:last-child { margin-bottom: 0; }
 /* Mehrzeiliger Code/Text-Baum in einer Textfolie: Zeilenumbrüche und
    Einrückung bleiben erhalten (in <p> ist <pre> nicht erlaubt). */
-.slide-code { display: block; white-space: pre; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--fs-l); line-height: 1.5; }
+.slide-code { display: block; white-space: pre; font-family: var(--mono); font-size: var(--fs-l); line-height: 1.5; }
 /* Code-Schrift im Fließtext: Adressen, Bits und Befehle der menschenlesbaren Sprache */
-.code-text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .95em; }
+.code-text { font-family: var(--mono); font-size: .95em; }
 /* Quellcode der Hochsprache im Lektionstext: dunkel auf Papier wie in den Lexik- und
    Codegenerierungsübungen (.lex-code, .cg-source). Inline im Satz; mit .slide-code als Block. */
 .code-papier {
   background: var(--quelltext-bg);
   color: var(--quelltext-text);
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  font-family: var(--mono);
   font-size: .95em;
   padding: 1px var(--sp-8);
   border-radius: var(--r-s);
@@ -140,6 +140,6 @@
   box-decoration-break: clone;
 }
 /* Token im Lektionstext (Lexik, Kapitel 2): Farbe der Kategorie über .lex-mark-* wie in der Übung */
-.token-marke { display: inline-block; padding: 1px var(--sp-8); margin-block: var(--sp-2); border-radius: var(--r-s); font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size: .95em; line-height: 1.5; }
+.token-marke { display: inline-block; padding: 1px var(--sp-8); margin-block: var(--sp-2); border-radius: var(--r-s); font-family: var(--mono); font-size: .95em; line-height: 1.5; }
 .code-papier.slide-code { width: fit-content; padding: var(--sp-12) var(--sp-16); border-radius: var(--r-m); font-size: var(--fs-l); }
 

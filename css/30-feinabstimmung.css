@@ -35,14 +35,13 @@
 /* Codegenerierung in Kapitel 6: Alle Fenster (Quellcode, Maschinencode, Bausteine, Datenzellen/
    Register/Flag) haben ringsum denselben Innenabstand, die Überschriften stehen ohne eigenen
    Versatz direkt an dieser Kante */
-.cw-app .cg-source, .cw-app .cg-build, .cw-app .cg-stage .robot-card { padding: var(--pad-l); }
+.cw-app .cg-source { padding: var(--pad-l); }
 .cw-app .cg-pal-side h2 { margin-top: 0; }
 .cw-app .cg-sub { margin-left: 0; margin-right: 0; }
 .cw-app .robot-card > .cg-sub:first-child { margin-top: 0; }
 
 /* Laufzeit in Kapitel 6: Maschinencode, CPU, Register und Spielfeld haben ringsum denselben
    Innenabstand, die Überschriften und das Raster der CPU stehen ohne eigenen Versatz */
-.cw-app .lz-prog { padding: var(--pad-l); }
 .cw-app .lz-cpu > h2 { margin-top: 0; }
 .cw-app .lz-cpu-grid { margin-left: 0; margin-right: 0; }
 /* Die rechte Spalte ist so breit wie das Spielfeld (Raster plus Innenabstand). Hinweis,
@@ -163,7 +162,7 @@
 .cw-app :is(.cg-rows-scroll, .lz-rows-scroll) > .robot-mrow { padding: 0; }
 .cw-app :is(.cg-rows-scroll, .lz-rows-scroll) > .cg-messzeile { margin-bottom: calc(-1 * var(--gap-m)); }
 /* Zeilennummern in Kapitel 6 wie die Adressen in Monospace, (Z1) und [01] sehen so verwandt aus */
-.cw-app .robot-mrow .robot-lineno { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.cw-app .robot-mrow .robot-lineno { font-family: var(--mono); }
 
 .cw-app .cg-speicherleiste .cg-mem-cell:not(.cg-reg):not(.cg-flag) { width: var(--lz-feld); height: var(--lz-feld); display: flex; align-items: center; justify-content: center; padding: 0; }
 .cw-app .cg-speicherleiste .cg-mem-cell:not(.cg-reg):not(.cg-flag) .cg-mem-val { display: none; }

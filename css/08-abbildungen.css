@@ -108,9 +108,9 @@
    Zeilenbreite gestreckt würde, statt sich an den Inhalt anzupassen. */
 .memory-box { display: inline-flex; width: fit-content; gap: var(--sp-20); border: 2px solid var(--text); padding: var(--sp-12) var(--sp-20); }
 .memory-col { display: flex; flex-direction: column; align-items: center; gap: var(--sp-4); }
-.memory-byte { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--fs-m); font-weight: 600; padding: 1px var(--sp-4); border-radius: var(--r-s); }
+.memory-byte { font-family: var(--mono); font-size: var(--fs-m); font-weight: 600; padding: 1px var(--sp-4); border-radius: var(--r-s); }
 .memory-byte.highlight { background: var(--markierung-schreiben); color: var(--text-auf-farbe); }
-.memory-addr { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--fs-m); color: var(--text-dim); }
+.memory-addr { font-family: var(--mono); font-size: var(--fs-m); color: var(--text-dim); }
 /* Durchgehender Speicher wie der Datenspeicher der Übungen (.cg-mem-cell): Rahmen und Füllung
    von --feld-rand/--fach, die Adresse oben (klein, grau), der Wert darunter. Die Fächer sind
    durch gerade Linien getrennt, nur der äußere Rahmen ist abgerundet (overflow: hidden schneidet

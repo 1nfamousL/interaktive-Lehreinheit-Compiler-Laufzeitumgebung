@@ -67,7 +67,7 @@
 .progress-label { color: var(--text-dim); font-size: var(--fs-l); font-weight: 500; text-box: trim-both cap alphabetic; }
 /* Ohne overflow: hidden, damit das Leuchten des Balkens nicht abgeschnitten wird (der Balken ist
    selbst abgerundet und nie breiter als die Spur) */
-.progress-track { width: 11.875rem; height: 0.5rem; border-radius: 999px; background: var(--fortschritt-spur); }
-.progress-fill { height: 100%; border-radius: 999px; background: var(--fortschritt); box-shadow: 0 0 10px color-mix(in srgb, var(--fortschritt) 60%, transparent); }
+.progress-track { width: 11.875rem; height: 0.5rem; border-radius: var(--r-rund); background: var(--fortschritt-spur); }
+.progress-fill { height: 100%; border-radius: var(--r-rund); background: var(--fortschritt); box-shadow: 0 0 10px color-mix(in srgb, var(--fortschritt) 60%, transparent); }
 .progress-value { color: var(--text-dim); font-size: var(--fs-l); font-weight: 500; text-box: trim-both cap alphabetic; }
 

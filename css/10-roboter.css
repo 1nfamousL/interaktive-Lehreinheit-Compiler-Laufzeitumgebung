@@ -2,14 +2,13 @@
 .robot-hint { color: var(--text-dim); font-size: var(--fs-l); line-height: 1.5; margin: 0 0 var(--sp-6); }
 .robot-stage { display: flex; gap: var(--gap-spalten); flex-wrap: wrap; }
 .robot-rightstack { width: 20rem; flex: none; display: flex; flex-direction: column; gap: var(--sp-16); }
-.robot-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: var(--r-l); padding: var(--pad-l); }
 .robot-card h2 { font-size: var(--fs-m); line-height: 1.2; color: var(--text-dim); margin: calc(-1 * var(--sp-4)) 0 var(--sp-8); font-weight: 600; letter-spacing: .3px; }
 .robot-actions { display: flex; gap: var(--sp-12); }
 /* Buttons gleich breit */
 .robot-actions > .btn { flex: 1; }
 
 /* Programmspeicher */
-.robot-build { flex: 1; min-width: 21.25rem; max-width: 26.25rem; background: var(--panel-2); border: 1px solid var(--border); border-radius: var(--r-l); padding: var(--pad-l); }
+.robot-build { flex: 1; min-width: 21.25rem; max-width: 26.25rem; }
 .robot-ref-title { font-size: var(--fs-m); letter-spacing: .3px; color: var(--text-dim); font-weight: 600; margin: 0 0 var(--sp-16); }
 .robot-build-sub { font-size: var(--fs-m); color: var(--text-dim); margin: calc(-1 * var(--sp-10)) 0 var(--sp-16); }
 .robot-mrow { display: flex; align-items: center; gap: var(--sp-12); padding: var(--sp-4) 0; }
@@ -31,7 +30,7 @@
 .robot-build-links { user-select: none; -webkit-user-select: none; }
 /* Bausteine 20 % schmaler als zuvor (Slot 344 -> 275): Karte = 16 + 26 + 12 + 275 + 16 + 2 Rahmen
    statt der bisherigen max. 420, sonst bliebe rechts neben den Slots Leerraum */
-.robot-build.robot-build-links { flex: none; min-width: 0; width: 21.6875rem; padding: var(--pad-l); }
+.robot-build.robot-build-links { flex: none; min-width: 0; width: 21.6875rem; }
 /* Gleicher sichtbarer Innenabstand (16px) an allen vier Seiten: Überschrift wie bei
    .robot-card h2 nach oben ausgleichen, die Zeilen-Abstände (4px) unten abziehen */
 .robot-build-links .robot-ref-title { line-height: 1.2; margin: calc(-1 * var(--sp-4)) 0 calc(var(--pad-l) - 2px); }
@@ -54,7 +53,7 @@
    kleiner als .robot-mem-ref, mit etwas Abstand zum Befehl */
 .robot-build-links .robot-mem-ref.robot-schritt { font-size: var(--fs-s); padding: 1px 0; margin: 0 0 0 var(--sp-4); border-radius: var(--r-s); }
 /* Zeile, die gerade ausgeführt wird (robot-programm.js) */
-.robot-build-links .robot-mslot.robot-aktiv .robot-mblock { box-shadow: 0 0 0 3px var(--accent-text); }
+.robot-build-links .robot-mslot.robot-aktiv .robot-mblock { box-shadow: 0 0 0 var(--ring) var(--accent-text); }
 
 /* Platzierter Baustein im Programmspeicher (nur Folie 8): kein Button mehr
    wie in der Palette, weil ein <select> nicht in einen <button> darf -

@@ -14,13 +14,13 @@
 .lz-row .robot-mslot { min-height: 2.75rem; }
 .lz-jump-label { position: absolute; right: var(--sp-8); top: 50%; transform: translateY(-50%); font-size: var(--fs-s); font-weight: 700; color: var(--weiss); background: var(--befehl-sprung-symbol); border-radius: var(--r-s); padding: var(--sp-2) var(--sp-6); pointer-events: none; }
 .lz-jump-label:empty { display: none; }
-.lz-row.lz-jump-target .robot-mblock-placed { box-shadow: 0 0 0 3px var(--markierung-sprung); }
-.lz-row.lz-error .robot-mblock-placed, .lz-row.lz-error .robot-mslot { box-shadow: 0 0 0 3px var(--fehler-stark); }
+.lz-row.lz-jump-target .robot-mblock-placed { box-shadow: 0 0 0 var(--ring) var(--markierung-sprung); }
+.lz-row.lz-error .robot-mblock-placed, .lz-row.lz-error .robot-mslot { box-shadow: 0 0 0 var(--ring) var(--fehler-stark); }
 
 .lz-mid { width: 20rem; flex: none; display: flex; flex-direction: column; gap: var(--sp-16); }
 .lz-cpu-grid { display: grid; grid-template-columns: auto 1fr; gap: var(--sp-8) var(--sp-12); align-items: center; margin: 0 var(--sp-2) var(--sp-12); }
 .lz-cpu-key { font-size: var(--fs-s); color: var(--text-dim); }
-.lz-cpu-val { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--fs-m); font-weight: 700; background: var(--feld); border: 1px solid var(--feld-rand); border-radius: var(--r-s); padding: var(--sp-6) var(--sp-10); min-height: 2rem; }
+.lz-cpu-val { font-family: var(--mono); font-size: var(--fs-m); font-weight: 700; background: var(--feld); border: 1px solid var(--feld-rand); border-radius: var(--r-s); padding: var(--sp-6) var(--sp-10); min-height: 2rem; }
 .lz-phases { display: flex; align-items: center; gap: var(--sp-6); font-size: var(--fs-s); font-weight: 700; flex-wrap: wrap; }
 .lz-phases .robot-ue-phase { padding: var(--sp-4) var(--sp-10); }
 /* Kapitel 6: die Phasen stehen immer in einer Zeile, die CPU-Spalte ist so breit wie diese Zeile
@@ -30,13 +30,13 @@
 /* Das Programmspeicher-Fenster ist so hoch wie sein Inhalt und wird nicht auf die Höhe der
    anderen Spalten gestreckt */
 .cw-app .lz-prog { align-self: flex-start; }
-.lz-alu { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--fs-m); font-weight: 700; background: var(--feld); border: 1px solid var(--feld-rand); border-radius: var(--r-s); padding: var(--sp-8) var(--sp-10); }
+.lz-alu { font-family: var(--mono); font-size: var(--fs-m); font-weight: 700; background: var(--feld); border: 1px solid var(--feld-rand); border-radius: var(--r-s); padding: var(--sp-8) var(--sp-10); }
 .lz-msg { min-height: 2.625rem; margin-top: var(--sp-12); }
 
 .cg-mem-cell.lz-reg { min-height: 3rem; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: var(--sp-4) 0; }
 .lz-reg .cg-mem-addr { font-size: var(--fs-s); font-weight: 700; padding-bottom: var(--sp-2); }
 .cg-mem-cell.lz-flag { flex: 0 0 calc(50% - 5px); }
-.lz-val { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--fs-l); font-weight: 700; color: var(--text); }
+.lz-val { font-family: var(--mono); font-size: var(--fs-l); font-weight: 700; color: var(--text); }
 .lz-mem-note { margin-top: var(--sp-10); }
 .cg-mem-cell.lz-read { background: color-mix(in srgb, var(--accent) 35%, transparent); border-color: var(--accent-text); }
 .cg-mem-cell.lz-write { background: var(--markierung-schreiben); border-color: var(--markierung-schreiben); }
@@ -53,11 +53,11 @@
 .lz-feld .cg-mem-addr { padding-bottom: var(--sp-2); }
 .lz-cpu-val.lz-adr-box { width: var(--lz-feld); height: var(--lz-feld); padding: 0; display: flex; align-items: center; justify-content: center; }
 .lz-row.lz-pcrow .lz-pc { visibility: visible; }
-.lz-row.lz-lesen .robot-mblock-placed { box-shadow: 0 0 0 3px var(--markierung-lesen); }
-.robot-mblock-placed.lz-fach { background: var(--feld); border: 1px solid var(--feld-rand); color: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; font-size: var(--fs-m); }
+.lz-row.lz-lesen .robot-mblock-placed { box-shadow: 0 0 0 var(--ring) var(--markierung-lesen); }
+.robot-mblock-placed.lz-fach { background: var(--feld); border: 1px solid var(--feld-rand); color: var(--text); font-family: var(--mono); font-weight: 700; font-size: var(--fs-m); }
 /* Adresse im Fach selbst (Lektion 1-2, Folie 6): klein und grau vor dem Inhalt, der wie sonst in
    .lz-fach weiß und fett steht. */
-.lz-adr-im-fach { flex: none; min-width: 2.375rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--fs-s); font-weight: 500; color: var(--text-dim); }
+.lz-adr-im-fach { flex: none; min-width: 2.375rem; font-family: var(--mono); font-size: var(--fs-s); font-weight: 500; color: var(--text-dim); }
 /* Kapitel 1: dieselbe Stärke für die Adressen der Datenspeicher-Zellen und der Bytezellen */
 :is(.modell-speicher, .modell-cpu-spalte) .cg-mem-addr, .memory-box--fach .memory-addr { font-weight: 500; }
 /* Fach, in dem eine Adresse steht: grau wie .cg-mem-addr im Datenspeicher (nur der Wert ist hell) */

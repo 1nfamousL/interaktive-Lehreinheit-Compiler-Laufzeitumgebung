@@ -3,21 +3,18 @@
    compiler-weg*.js. Baut auf den Roboter-Styles (10-roboter.css) auf. Die Zellgröße
    wird per Inline-Style aus JS gesetzt. */
 .robot-ue-phases { display: flex; align-items: center; gap: var(--sp-10); margin: 0 0 var(--sp-10); font-size: var(--fs-s); font-weight: 700; }
-.robot-ue-phase { padding: var(--sp-6) var(--sp-12); border-radius: 999px; border: 1px solid var(--border); color: var(--text-dim); }
+.robot-ue-phase { padding: var(--sp-6) var(--sp-12); border-radius: var(--r-rund); border: 1px solid var(--border); color: var(--text-dim); }
 .robot-ue-phase.active { border-color: var(--accent-text); background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--text); }
 .robot-ue-phase-sep { color: var(--text-dim); }
 .robot-ue-side { width: 18.75rem; flex: none; display: flex; flex-direction: column; gap: var(--sp-16); }
 .robot-ue-side[hidden], .robot-ue-result[hidden] { display: none; }
 .robot-ue-pal { display: grid; grid-template-columns: 1fr; gap: var(--sp-10); }
 .robot-ue-pal .robot-mblock { cursor: grab; }
-.robot-mrow.robot-ue-active .robot-mblock-placed { box-shadow: 0 0 0 3px var(--accent-text); }
+.robot-mrow.robot-ue-active .robot-mblock-placed { box-shadow: 0 0 0 var(--ring) var(--accent-text); }
 .robot-ue-grid .robot-figure svg { width: 1.875rem; height: 2.1875rem; }
 .robot-rt-cell.robot-ue-visited { background: color-mix(in srgb, var(--ok) 18%, transparent); }
-.robot-ue-result { max-width: 28.75rem; border-radius: var(--r-l); padding: var(--pad-meldung-y) var(--pad-meldung-x); font-size: var(--fs-l); line-height: 1.45; border: 1px solid var(--border); }
-.robot-ue-result.robot-ue-ok { border-color: var(--meldung-erfolg-rand); background: var(--meldung-erfolg); }
-.robot-ue-result.robot-ue-err { border-color: color-mix(in srgb, var(--fehler-stark) 60%, transparent); background: color-mix(in srgb, var(--fehler-stark) 12%, transparent); }
-/* Hinweis wie .lex-result.lex-err: Rückmeldung auf einen Versuch in der Codegenerierung */
-.robot-ue-result.robot-ue-hinweis { border-color: var(--meldung-hinweis-rand); background: var(--meldung-hinweis); }
+/* Ergebnis der Codegenerierung und der Laufzeit (Aussehen: .meldung) */
+.robot-ue-result { max-width: 28.75rem; }
 
 /* Codegenerierung (js/exercises/compiler-weg-codegen.js, entstanden aus code-generierung.js):
    baut auf den Roboter-Styles oben auf (Programmspeicher, Ablage, Buttons,
@@ -32,7 +29,7 @@
   border-radius: var(--r-l);
   padding: var(--sp-24);
   min-height: 10rem;
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  font-family: var(--mono);
 }
 .cg-source-title { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: var(--fs-l); letter-spacing: .2px; color: var(--text); font-weight: 600; margin: 0 0 var(--sp-12); }
 /* "Programmspeicher" wie die übrigen Fensterüberschriften (Befehle,
@@ -54,7 +51,7 @@
 .cg-mem-cell { flex: 1; border: 1px solid var(--feld-rand); border-radius: var(--r-s); background: var(--fach); padding: var(--sp-4) 0 var(--sp-6); text-align: center; transition: .2s; }
 .cg-mem-cell.highlight { background: var(--markierung-schreiben); border-color: var(--markierung-schreiben); }
 .cg-mem-cell.highlight .cg-mem-addr { color: var(--text-auf-farbe); }
-.cg-mem-addr, .cg-reg-name { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--fs-s); color: var(--text-dim); padding-bottom: var(--sp-6); }
+.cg-mem-addr, .cg-reg-name { display: block; font-family: var(--mono); font-size: var(--fs-s); color: var(--text-dim); padding-bottom: var(--sp-6); }
 .cg-reg-name { font-size: var(--fs-m); font-weight: 700; padding-bottom: 0; }
 /* Registerzellen: Name mittig, gleiche Höhe wie die Flag-Zelle. Das leere
    Wertfeld wird ausgeblendet, bis der Laufzeitteil Werte anzeigt. */
@@ -65,7 +62,7 @@
    Register. "1/0" steht mittig, die Zelle ist so hoch wie eine
    Registerzelle. */
 .cg-mem-cell.cg-flag { flex: 0 0 calc(50% - 5px); min-height: 3rem; display: flex; align-items: center; justify-content: center; padding: 0; }
-.cg-flag-val { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--fs-m); font-weight: 700; color: var(--text-dim); }
+.cg-flag-val { font-family: var(--mono); font-size: var(--fs-m); font-weight: 700; color: var(--text-dim); }
 
 /* Spalten oben bündig statt auf die höchste Spalte gestreckt. Programmspeicher
    und Ablage bilden ein Paar: Die Ablage-Karte ist absolut positioniert und
@@ -130,7 +127,7 @@
    sichtbar über den Rand, und die Folie scrollt. */
 .cw-app .pb-sidebar { contain: size; }
 .cg-messzeile { visibility: hidden; height: 0; overflow: hidden; padding: 0; pointer-events: none; }
-.cg-block { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.cg-block { font-family: var(--mono); }
 .cg-block::before { content: ""; width: 0.75rem; height: 0.75rem; flex: none; }
 .cg-name { white-space: nowrap; }
 .cg-xfer { background: var(--befehl-mov); } .cg-xfer::before { border-radius: var(--r-s); background: var(--befehl-mov-symbol); }
@@ -146,11 +143,11 @@
 /* Dasselbe Aussehen mitten im Satz (Lektion 1-2): <span class="cg-block cg-xfer cg-ohne-symbol cg-inline"> */
 .cg-block.cg-inline { display: inline-block; padding: 1px var(--sp-8); border-radius: var(--r-s); color: var(--text-auf-farbe); font-weight: 700; font-size: var(--fs-m); line-height: 1.5; }
 /* Fach mit Zahl oder Adresse mitten im Satz (Lektion 1-2), wie .robot-mblock-placed.lz-fach in den Übungen */
-.lz-fach-inline { display: inline-block; padding: 1px var(--sp-8); border-radius: var(--r-s); background: var(--feld); border: 1px solid var(--feld-rand); color: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; font-size: var(--fs-m); line-height: 1.5; }
+.lz-fach-inline { display: inline-block; padding: 1px var(--sp-8); border-radius: var(--r-s); background: var(--feld); border: 1px solid var(--feld-rand); color: var(--text); font-family: var(--mono); font-weight: 700; font-size: var(--fs-m); line-height: 1.5; }
 .robot-mblock-placed.cg-block { flex-wrap: wrap; gap: var(--sp-8) var(--sp-10); font-size: var(--fs-m); }
 .robot-mblock-placed.cg-block .robot-mblock-remove { margin-left: auto; }
 /* Bausteine, auf die sich ein Hinweis nach „Überprüfen“ bezieht: Hinweisfarbe wie die Meldung */
-.robot-mblock-placed.cg-err { box-shadow: 0 0 0 3px var(--meldung-hinweis-rand); }
+.robot-mblock-placed.cg-err { box-shadow: 0 0 0 var(--ring) var(--meldung-hinweis-rand); }
 .cw-app > .robot-ue-phases { flex-wrap: wrap; margin-bottom: var(--gap-l); }
 /* Aufgabe der Phase links neben den Knöpfen (einzelphase.js), wie .dd-hint in 1.3. contain: inline-size nimmt dem
    Text die Breite für die Größe der Folie: Eine inhaltsbreite Folie wird durch ihn nicht breiter, er bricht um.

@@ -533,7 +533,7 @@ export function render(host, config) {
   const meldung = el('div', 'lz-meldung');
   const msgEl = el('div', 'robot-rt-note lz-msg');
   meldung.appendChild(msgEl);
-  const resultEl = el('div', 'robot-ue-result');
+  const resultEl = el('div', 'robot-ue-result meldung');
   resultEl.hidden = true;
   meldung.appendChild(resultEl);
   side.appendChild(meldung);
@@ -632,16 +632,16 @@ export function render(host, config) {
     }
 
     if (s.error) {
-      showResult('Laufzeitfehler: ' + s.error, 'robot-ue-err');
+      showResult('Laufzeitfehler: ' + s.error, 'meldung--fehler');
       if (config.fehlerIstZiel && config.beiEnde) config.beiEnde();
     } else if (s.ende) {
-      showResult('Programm erfolgreich beendet.', 'robot-ue-ok');
+      showResult('Programm erfolgreich beendet.', 'meldung--erfolg');
       if (config.beiEnde) config.beiEnde();
     } else resultEl.hidden = true;
   }
 
   function showResult(msg, kind) {
-    resultEl.className = 'robot-ue-result ' + kind;
+    resultEl.className = 'robot-ue-result meldung ' + kind;
     resultEl.textContent = msg;
     resultEl.hidden = false;
   }
@@ -668,7 +668,7 @@ export function render(host, config) {
     if (lade.fehler) {
       // das programm kommt nicht in den speicher: es wird nichts geladen und nichts ausgeführt
       ladeFehler = true;
-      showResult('Ladefehler: ' + lade.fehler, 'robot-ue-err');
+      showResult('Ladefehler: ' + lade.fehler, 'meldung--fehler');
       updateButtons();
       return;
     }

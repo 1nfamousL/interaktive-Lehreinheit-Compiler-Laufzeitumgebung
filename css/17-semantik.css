@@ -8,24 +8,24 @@
    müssen so stehen, wie sie dort geschrieben sind. Deshalb keine Großschreibung wie bei .pb-nt. */
 .sem-knoten.pb-nt { text-transform: none; letter-spacing: normal; }
 /* Notiz unter dem Knoten: Typ oder Status der Prüfung */
-.sem-ann { font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size: var(--fs-m); font-weight: 600; color: var(--c-literal-text); }
+.sem-ann { font-family: var(--mono); font-size: var(--fs-m); font-weight: 600; color: var(--c-literal-text); }
 .sem-knoten.erledigt { border-color: color-mix(in srgb, var(--ok) 60%, var(--border)); }
 /* Aktueller Knoten: Ring wie beim aktuellen Token in der Parser-Übung */
-.sem-knoten.cur { border-color: var(--accent-text); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
-.sem-knoten.err { border-color: var(--fehler-baum); color: var(--fehler-baum); box-shadow: 0 0 0 3px color-mix(in srgb, var(--fehler-baum) 30%, transparent); }
+.sem-knoten.cur { border-color: var(--accent-text); box-shadow: 0 0 0 var(--ring) color-mix(in srgb, var(--accent) 35%, transparent); }
+.sem-knoten.err { border-color: var(--fehler-baum); color: var(--fehler-baum); box-shadow: 0 0 0 var(--ring) color-mix(in srgb, var(--fehler-baum) 30%, transparent); }
 .sem-knoten.err .sem-ann { color: var(--fehler-baum); }
 
 .sem-cur { display: flex; flex-direction: column; gap: var(--sp-8); align-items: flex-start; }
 .sem-curbox {
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  font-family: var(--mono);
   font-size: var(--fs-l); font-weight: 600;
   max-width: 100%; overflow-wrap: anywhere;
   padding: var(--sp-8) var(--sp-16); border-radius: var(--r-m);
   border: 1.5px solid var(--accent-text); background: var(--panel);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
+  box-shadow: 0 0 0 var(--ring) color-mix(in srgb, var(--accent) 35%, transparent);
 }
 .sem-curbox.fin { border-color: var(--border); box-shadow: none; color: var(--text-dim); }
-.sem-curbox.bad { border-color: var(--fehler-baum); color: var(--fehler-baum); background: color-mix(in srgb, var(--fehler-baum) 14%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--fehler-baum) 30%, transparent); }
+.sem-curbox.bad { border-color: var(--fehler-baum); color: var(--fehler-baum); background: color-mix(in srgb, var(--fehler-baum) 14%, transparent); box-shadow: 0 0 0 var(--ring) color-mix(in srgb, var(--fehler-baum) 30%, transparent); }
 .sem-detail { font-size: var(--fs-m); line-height: 1.4; color: var(--text-dim); }
 .sem-aufgabe { font-size: var(--fs-l); line-height: 1.45; }
 
@@ -34,7 +34,7 @@
 .sem-bereich { border: 1px solid var(--border); border-radius: var(--r-m); background: var(--panel); padding: var(--sp-8) var(--sp-10) var(--sp-10); display: flex; flex-direction: column; gap: var(--sp-4); }
 .sem-zeile {
   display: flex; justify-content: space-between; gap: var(--sp-12); width: 100%; text-align: left;
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  font-family: var(--mono);
   font-size: var(--fs-m); color: var(--text); padding: var(--sp-4) var(--sp-8); border-radius: var(--r-s);
   border: 1px solid transparent; background: transparent;
 }
@@ -59,7 +59,7 @@ button.sem-zeile.klick:hover { background: color-mix(in srgb, var(--accent) 25%,
 .sem-reihe { display: flex; flex-wrap: wrap; gap: var(--sp-8); }
 .sem-aktion { cursor: pointer; text-align: center; }
 .sem-aktion:disabled, .sem-fehlerknopf:disabled { opacity: .4; cursor: not-allowed; }
-.sem-typ { font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; border-radius: var(--r-m); }
+.sem-typ { font-family: var(--mono); border-radius: var(--r-m); }
 
 /* Fehlerknöpfe: gestrichelt in Warnfarbe wie die Fläche "Syntaxfehler" */
 .sem-fehler-reihe { display: flex; flex-wrap: wrap; gap: var(--sp-8); }

@@ -6,7 +6,7 @@
   padding-left: calc(var(--symbol-groesse) + var(--gap-m));
 }
 .lex-result .lex-msg-text::before, .robot-ue-result::before,
-.cw-leiste-text::before, .pb-msg.pb-ok::before, .pb-msg.pb-err::before,
+.cw-leiste-text::before, .pb-msg:is(.meldung--erfolg, .meldung--hinweis)::before,
 .rueckfrage .cw-wechsel-text::before {
   content: '';
   width: var(--symbol-groesse); height: var(--symbol-groesse);
@@ -31,27 +31,25 @@
 .cw-leiste-text > .meldung-titel { padding-left: calc(var(--symbol-groesse) + var(--gap-m)); }
 /* Syntax und Semantik: Symbol und Titel („Falsch“, „Geschafft“) stehen in der ersten Zeile, der Satz darunter, der Knopf
    und der Hinweis beginnen ganz links (über beide Spalten) */
-.pb-msg.pb-ok, .pb-msg.pb-err {
+.pb-msg:is(.meldung--erfolg, .meldung--hinweis) {
   --symbol-groesse: 1.25em;
   display: grid; grid-template-columns: auto 1fr; column-gap: var(--gap-m); align-content: center;
 }
-.pb-msg.pb-ok::before, .pb-msg.pb-err::before {
+.pb-msg:is(.meldung--erfolg, .meldung--hinweis)::before {
   grid-column: 1; grid-row: 1; align-self: start;
   margin-top: calc((1lh - var(--symbol-groesse)) / 2);
 }
-.pb-msg.pb-ok > .pb-kind, .pb-msg.pb-err > .pb-kind { grid-column: 2; grid-row: 1; }
-.pb-msg.pb-ok > .pb-text, .pb-msg.pb-err > .pb-text { grid-column: 1 / -1; grid-row: 2; }
+.pb-msg:is(.meldung--erfolg, .meldung--hinweis) > .pb-kind { grid-column: 2; grid-row: 1; }
+.pb-msg:is(.meldung--erfolg, .meldung--hinweis) > .pb-text { grid-column: 1 / -1; grid-row: 2; }
 
 /* Richtig */
-.lex-result.lex-ok .lex-msg-text::before, .robot-ue-result.robot-ue-ok::before,
-.cw-leiste.cw-ok .cw-leiste-text::before, .pb-msg.pb-ok::before {
+.meldung--erfolg :is(.lex-msg-text, .cw-leiste-text)::before, .meldung--erfolg:is(.robot-ue-result, .pb-msg)::before {
   mask-image: url("../assets/check-circle.svg"); background-color: var(--meldung-erfolg-titel);
 }
 /* Hinweis: die orangen Meldungen (Lexik, Syntax, Semantik, Codegenerierung). Der aufgeklappte
    Hinweistext der Lexik steht in derselben Meldung, er bekommt kein zweites Symbol, sondern
    rückt nur bündig unter den Text darüber ein. */
-.lex-result.lex-err .lex-msg-text::before, .pb-msg.pb-err::before,
-.robot-ue-result.robot-ue-hinweis::before, .cw-leiste.cw-hinweis .cw-leiste-text::before {
+.meldung--hinweis :is(.lex-msg-text, .cw-leiste-text)::before, .meldung--hinweis:is(.robot-ue-result, .pb-msg)::before {
   mask-image: url("../assets/info.svg"); background-color: var(--meldung-hinweis-titel);
 }
 /* Warnung vor dem Löschen (Rückfrage in den Einstellungen): gelb wie der Hinweis, aber mit
@@ -60,7 +58,7 @@
   mask-image: url("../assets/warning-triangle.svg"); background-color: var(--meldung-hinweis-titel);
 }
 /* Fehler: die roten Meldungen (Laufzeitfehler, Fehler im Quellcode) */
-.robot-ue-result.robot-ue-err::before {
+.robot-ue-result.meldung--fehler::before {
   mask-image: url("../assets/warning-triangle.svg"); background-color: var(--fehler-stark);
 }
 

@@ -16,10 +16,10 @@
 }
 
 /* Lektionskarten heben sich beim Darüberfahren leicht an */
-.lesson-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--schatten) 70%, transparent); }
+.lesson-card:hover { transform: translateY(-2px); box-shadow: var(--schatten-heben); }
 /* Abgeschlossene Karte behält beim Hover ihr Leuchten, der Schatten kommt dazu */
 .lesson-card.done:hover {
-  box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--schatten) 70%, transparent),
+  box-shadow: var(--schatten-heben),
     0 0 12px color-mix(in srgb, var(--abgeschlossen) 15%, transparent), inset 0 0 10px color-mix(in srgb, var(--abgeschlossen) 6%, transparent);
 }
 

@@ -81,10 +81,10 @@ export function render(container, config) {
       <button class="btn btn--s cw-schritt-btn" type="button" hidden>Schritt vormachen</button>
       <button class="btn btn--s cw-reset-btn" type="button" hidden>Zurücksetzen</button>
     </div>
-    <div class="cw-wechsel" hidden></div>
+    <div class="cw-wechsel meldung" hidden></div>
     <div class="cw-host"></div>
     <div class="cw-leiste-anker">
-      <div class="cw-leiste" hidden>
+      <div class="cw-leiste meldung" hidden>
         <div class="cw-leiste-text"></div>
         <div class="cw-leiste-knoepfe"></div>
       </div>
@@ -195,7 +195,7 @@ export function render(container, config) {
   // die leiste ist neutral (ohne farbe und symbol): sie sagt, wie es mit dem programm weitergeht, farbe und symbol gehören den meldungen der phase selbst
   function zeigeLeiste(text, knoepfe) {
     leisteEl.hidden = false;
-    leisteEl.className = 'cw-leiste cw-leiste--neutral';
+    leisteEl.className = 'cw-leiste meldung cw-leiste--neutral';
     leisteText.textContent = text;
     leisteKnoepfe.textContent = '';
     knoepfe.forEach((k) => {
@@ -255,7 +255,7 @@ export function render(container, config) {
           <div class="lex-codebox">
             <textarea class="cw-eingabe" rows="9" maxlength="${maxZeichen}" spellcheck="false" autocapitalize="off" autocomplete="off"
               aria-label="Quellcode" placeholder="${esc(config.beispiel ?? '')}"></textarea>
-            <div class="lex-result" hidden>
+            <div class="lex-result meldung" hidden>
               <button class="btn-close msg-x" type="button" aria-label="Meldung schließen">×</button>
               <div class="lex-msg-text"></div>
             </div>
@@ -284,7 +284,7 @@ export function render(container, config) {
       const text = bereinige(eingabe.value);
       if (!text) {
         resultEl.hidden = false;
-        resultEl.className = 'lex-result lex-err';
+        resultEl.className = 'lex-result meldung meldung--hinweis';
         resultEl.querySelector('.lex-msg-text').textContent = 'Gib zuerst Quellcode ein.';
         return;
       }

@@ -38,7 +38,7 @@
   gap: var(--sp-12);
   overflow: hidden;
   white-space: nowrap;
-  font-family: var(--mono);
+  font-family: var(--mono-menue);
   font-size: var(--fs-s);
   text-align: left;
 }
@@ -70,7 +70,7 @@
   width: fit-content;
   max-width: 100%;
   text-align: left;
-  font-family: var(--mono);
+  font-family: var(--mono-menue);
   /* Größe der großen Titelzeilen (.mt-zeile, .mt-pipeline): 2.875rem (46px) minus 10 %. */
   --mt-schrift: 2.5875rem;
 }
